@@ -69,6 +69,9 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .tab{border:0;background:none;font:500 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;cursor:pointer;color:var(--mute);border-bottom:1px solid transparent}
 .tab.on{color:var(--ink);border-bottom-color:var(--ink)}
 .sbtn{border:0;background:none;cursor:pointer;color:var(--ink);padding:6px;display:flex}
+.sync{font:italic .95rem var(--serif);color:var(--mute);white-space:nowrap}
+.sync[data-s=error],.sync[data-s=offline]{color:var(--rose)}
+body:not(.owner) .quick{display:none}
 .sfield{max-width:1180px;margin:0 auto;display:none}
 .sfield.open{display:block}
 .sfield input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:italic 1.2rem var(--serif);padding:10px 2px;outline:0;color:var(--ink)}
@@ -211,6 +214,7 @@ footer button{border:0;background:none;color:var(--paper);font:inherit;text-deco
   <div class="crow">
     <div class="brand">Smitha's <em>Nyota</em> Bar</div>
     <div class="tabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="owned">Owned</button><button class="tab" data-f="missing">Wanted</button><button class="tab" data-f="wish">Wishlist</button></div>
+    <span id="sync" class="sync"></span>
     <button class="sbtn" id="sbtn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </div>
   <div class="sfield" id="sfield"><input id="q" type="search" placeholder="Search the shelves…" autocomplete="off"></div>
@@ -220,8 +224,7 @@ footer button{border:0;background:none;color:var(--paper);font:inherit;text-deco
 
 <footer class="grain">
   <div class="sig">— Smitha</div>
-  Tap a figure to step into the spotlight · tap ＋ to shelve her in one go<br>
-  Saved in this browser · <button id="exp">Back up</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button><br>
+  <div id="foot"></div>
   <span style="opacity:.65">Personal fan collection · Nyota by Kaka for POP MART · photos via TOYSEZ</span>
 </footer>
 
@@ -234,10 +237,69 @@ footer button{border:0;background:none;color:var(--paper);font:inherit;text-deco
 const IMG="https://cdn.shopify.com/s/files/1/0561/4606/7644/files/";
 const SERIES=[{"id": "maruko", "name": "Nyota × Chibi Maruko-chan", "short": "Maruko-chan", "date": "2026-08", "items": [{"id": "maruko:i-m-rich", "name": "I'm Rich", "img": "2_2_2818d02b-e6a6-4e13-b673-1cd836296c32.jpg", "no": 1}, {"id": "maruko:my-name-is-maruko", "name": "My Name is Maruko", "img": "3_2_be507c76-c0c9-4a0c-8eb3-9b8c18582eb6.jpg", "no": 2}, {"id": "maruko:my-no-1-friend", "name": "My No.1 Friend", "img": "4_2_187d5f64-bfb0-4352-8e2b-95df18a08984.jpg", "no": 3}, {"id": "maruko:soo-lucky", "name": "Soo Lucky", "img": "5_2_4d71bce7-002e-4027-a0bb-d570a3468397.jpg", "no": 4}, {"id": "maruko:grow-taller", "name": "Grow Taller", "img": "6_2_cf7c0489-e021-4499-b02d-f423e685122f.jpg", "no": 5}, {"id": "maruko:rest-day", "name": "Rest Day", "img": "7_2_b7e38e73-2459-404b-900e-ad2053631cee.jpg", "no": 6}, {"id": "maruko:focus-on-sleep", "name": "Focus on Sleep", "img": "8_2_739cc5e9-545a-458f-950b-c175072eaa0d.jpg", "no": 7}, {"id": "maruko:eat-well", "name": "Eat Well", "img": "9_3_13662033-1226-4a6d-bdb4-0a3ecc56b618.jpg", "no": 8}, {"id": "maruko:that-s-my-sister", "name": "That's My Sister", "img": "10_2_a6d3fc32-87f9-4fa0-a75b-323a1d35d2c1.jpg", "no": 9}, {"id": "maruko:the-best-grandpa", "name": "The Best Grandpa", "img": "11_2_908f3555-bb94-4b9a-90f1-3236938c7718.jpg", "no": 10}, {"id": "maruko:daydreaming", "name": "Daydreaming", "img": "12_2_9a5fd436-fe8a-41e5-97b1-7d8ec15f369b.jpg", "no": 11}, {"id": "maruko:marathons-are-the-worst", "name": "Marathons Are the Worst", "img": "13_2_faafc415-b24e-4f11-82c8-fbedaee0083e.jpg", "no": 12}, {"id": "maruko:here-comes-the-wind", "name": "Here Comes the Wind", "img": "1_e0feb2cd-03fb-4c4a-b84c-dac2a497b683.jpg", "secret": "1/144", "no": 13}], "title": "Nyota × <em>Chibi Maruko-chan</em>", "vol": 5, "blurb": "Nyota slips into Maruko-chan's world of naps, snacks and after-school days."}, {"id": "stars", "name": "We are All Stars", "short": "All Stars", "date": "2025-12-11", "items": [{"id": "stars:sanctuary-star", "name": "Sanctuary Star", "img": "1_1_139df57b-ab25-41a3-8e38-b57f99307deb.jpg", "no": 1}, {"id": "stars:reminiscence-star", "name": "Reminiscence Star", "img": "2_1_23201248-a5b9-416a-a1a4-58bdc2184b6d.jpg", "no": 2}, {"id": "stars:meteor-shower", "name": "Meteor Shower", "img": "3_1_8c44c0ee-9d84-4516-a0cf-40925bfeba40.jpg", "no": 3}, {"id": "stars:mirrorlight-star", "name": "Mirrorlight Star", "img": "4_1_4f29e354-1e30-4a0f-9863-0886d10d4dc2.jpg", "no": 4}, {"id": "stars:nightlight-star", "name": "Nightlight Star", "img": "5_1_104cf69d-d138-4c36-b40e-55b7bd4ff4f3.jpg", "no": 5}, {"id": "stars:wishing-star", "name": "Wishing Star", "img": "6_1_87a61349-01a4-45ff-b919-1095ba971805.jpg", "no": 6}, {"id": "stars:wayfinder-star", "name": "Wayfinder Star", "img": "7_1_f4627b24-2329-429e-b141-7f43a6ac61b8.jpg", "no": 7}, {"id": "stars:fable-star", "name": "Fable Star", "img": "8_1_6d2f887d-2355-490f-845d-d16a9aac96dc.jpg", "no": 8}, {"id": "stars:bounty-star", "name": "Bounty Star", "img": "9_1_e9b0adb9-4b89-4c56-be72-1405ea3ad4f4.jpg", "no": 9}, {"id": "stars:life-bearing-star", "name": "Life-bearing Star", "img": "10_1_9520129e-8fc7-4558-81c4-6badb190e544.jpg", "no": 10}, {"id": "stars:halo-star", "name": "Halo Star", "img": "11_1_2ed89104-b724-4d01-929a-694c6da922c0.jpg", "no": 11}, {"id": "stars:melody-star", "name": "Melody Star", "img": "12_1_04f17ab4-1cf5-4e1a-bf9e-3d2cce7cea5c.jpg", "no": 12}, {"id": "stars:dreamcatcher-star", "name": "Dreamcatcher Star", "img": "13_1_3a4ab53e-3b80-4bde-a186-31d843084a22.jpg", "secret": "1/144", "no": 13}], "title": "We are <em>All Stars</em>", "vol": 4, "blurb": "Twelve small lights, each one carrying a wish."}, {"id": "seasons", "name": "I Am the Seasons", "short": "Seasons", "date": "2025-07-24", "items": [{"id": "seasons:cloud-watcher", "name": "Cloud Watcher", "img": "1_1_a5212568-824e-486f-9367-bd70875d568c.jpg", "no": 1}, {"id": "seasons:life-of-leisure", "name": "Life of Leisure", "img": "2_1_33e74130-3d98-45df-9e71-05dc6deb3dda.jpg", "no": 2}, {"id": "seasons:snowfall-bliss", "name": "Snowfall Bliss", "img": "3_1_b98a3e55-4bd9-443a-b844-98c3bb59a115.jpg", "no": 3}, {"id": "seasons:forest-tapestry", "name": "Forest Tapestry", "img": "4_1_60f515db-39c9-4714-aa4e-1edadc1e6a4e.jpg", "no": 4}, {"id": "seasons:hidden-in-autumn", "name": "Hidden in Autumn", "img": "5_1_95544f04-b4c4-492e-bc25-d598456fe6c4.jpg", "no": 5}, {"id": "seasons:autumn-glow", "name": "Autumn Glow", "img": "6_1_70a9c01d-44c0-4bd2-89f4-ac867bb521d6.jpg", "no": 6}, {"id": "seasons:sun-seeker", "name": "Sun Seeker", "img": "7_1_c5ff911e-b4cf-455c-b9b3-ceac80dcbe4a.jpg", "no": 7}, {"id": "seasons:blue-skies-ahead", "name": "Blue Skies Ahead", "img": "8_1_8249622d-bdc8-4796-9fb0-8cd57a48af0a.jpg", "no": 8}, {"id": "seasons:summer-murmurs", "name": "Summer Murmurs", "img": "9_1_2115f5b0-5d46-48b6-97a3-15698e0a7b47.jpg", "no": 9}, {"id": "seasons:bamboo-after-rain", "name": "Bamboo After Rain", "img": "10_1_02504373-0659-4894-991e-ce731d841705.jpg", "no": 10}, {"id": "seasons:spring-wisteria", "name": "Spring Wisteria", "img": "11_1_cff9b8c0-488f-402a-99fc-bc5a28f79625.jpg", "no": 11}, {"id": "seasons:genesis", "name": "Genesis", "img": "12_1_e782e870-7175-416d-ae1f-b02b35764eb0.jpg", "no": 12}, {"id": "seasons:walking-into-spring", "name": "Walking into Spring", "img": "13_1f6f497f-1e26-4685-8b5e-650ef0f4ef2b.jpg", "secret": "1/144", "no": 13}], "title": "I Am <em>the Seasons</em>", "vol": 3, "blurb": "Wisteria to snowfall: a whole year, told figure by figure."}, {"id": "growing", "name": "Growing up by Your Way", "short": "Growing Up", "date": "2024-12-05", "items": [{"id": "growing:road", "name": "Road", "img": "1_3_eddba40f-dbb2-4849-9f78-f31c37dd400c.jpg", "no": 1}, {"id": "growing:thinking", "name": "Thinking", "img": "2_3_1eb1c272-e166-463d-8107-091bb7f731f4.jpg", "no": 2}, {"id": "growing:feeling", "name": "Feeling", "img": "3_3_c77011e7-a5c3-4c38-b8af-bb56b01e0d1f.jpg", "no": 3}, {"id": "growing:friends", "name": "Friends", "img": "4_3_5edd2ddb-2eaa-4d93-b2ba-d9519809611f.jpg", "no": 4}, {"id": "growing:into-my-heart", "name": "Into My Heart", "img": "5_3_88f4d6e4-cf60-4cf2-97b4-a63eff98326b.jpg", "no": 5}, {"id": "growing:dream", "name": "Dream", "img": "6_3_e38f84b5-9f8e-4f1e-8d1d-d4f292233269.jpg", "no": 6}, {"id": "growing:hi", "name": "Hi", "img": "7_3_105c0990-b758-4e4b-88b5-08071db67fcd.jpg", "no": 7}, {"id": "growing:poem", "name": "Poem", "img": "8_3_fbdb92bf-4a1a-4235-b2be-c0721500cea6.jpg", "no": 8}, {"id": "growing:growing-up", "name": "Growing up", "img": "9_3_3bc6dd46-2690-48aa-8ee7-c8c53c74912c.jpg", "no": 9}, {"id": "growing:childhood", "name": "Childhood", "img": "10_3_ea886592-ec30-4c3c-a8e7-0188ce7a7b79.jpg", "no": 10}, {"id": "growing:time", "name": "Time", "img": "11_3_2684ec60-6006-4d0a-9b49-334291b26baf.jpg", "no": 11}, {"id": "growing:hidden-love", "name": "Hidden Love", "img": "12_1_4e17093e-ce8d-40a4-bd54-cf3490409374.jpg", "no": 12}, {"id": "growing:fly-to-your-own-mountain", "name": "Fly to Your Own Mountain", "img": "13_2_a32598a4-4804-46b2-910c-800c6a8e9aef.jpg", "secret": "1/144", "no": 13}], "title": "Growing up <em>by Your Way</em>", "vol": 2, "blurb": "Growing up at her own pace, one small feeling at a time."}, {"id": "fluffy", "name": "Nyota's Fluffy Life", "short": "Fluffy Life", "date": "2024-02-15", "items": [{"id": "fluffy:home", "name": "Home", "img": "1_1_ab6bf6a8-65bf-4b9a-badf-261525aed5e7.jpg", "no": 1}, {"id": "fluffy:a-brief-escape", "name": "A Brief Escape", "img": "2_1_04714900-e69d-48d0-b343-63351a3cddd8.jpg", "no": 2}, {"id": "fluffy:see-love", "name": "See Love", "img": "3_2_cc6a4eb3-48cc-424b-b4f0-67a1f6492b4d.jpg", "no": 3}, {"id": "fluffy:unknown-road", "name": "Unknown Road", "img": "4_1_a7f32e98-60f2-4df5-a85c-e8d9d03eb414.jpg", "no": 4}, {"id": "fluffy:our-secret", "name": "Our Secret", "img": "5_1_faa7d957-4e0f-47b7-9034-8ed731ace47d.jpg", "no": 5}, {"id": "fluffy:warm-sunlight", "name": "Warm Sunlight", "img": "6_1_9d4ae001-ffad-42f2-90ed-881e8bc112ed.jpg", "no": 6}, {"id": "fluffy:daze", "name": "Daze", "img": "7_1_400fe5e4-fc3f-4a48-b81b-576c440ac94d.jpg", "no": 7}, {"id": "fluffy:little-mountain", "name": "Little Mountain", "img": "8_1_546e00dd-e40d-4532-a1fe-f6976e932169.jpg", "no": 8}, {"id": "fluffy:lost-star", "name": "Lost Star", "img": "9_2_f02630db-bee8-4a9e-bc78-16cca57d3ef4.jpg", "no": 9}, {"id": "fluffy:calling", "name": "Calling", "img": "10_1_37b65e16-6e50-44c3-a68a-a48f9aafad80.jpg", "no": 10}, {"id": "fluffy:brave-together", "name": "Brave Together", "img": "11_1_18023aaf-6a78-4d9d-9e4a-43baa10d4ebf.jpg", "no": 11}, {"id": "fluffy:kitten-hug", "name": "Kitten Hug", "img": "12_1_9cd3c733-9a98-4bef-b30c-1c99e64cd134.jpg", "no": 12}, {"id": "fluffy:cotton-candy-daydream", "name": "Cotton Candy Daydream", "img": "13_5_ee5db66e-7b4b-4c83-b905-b938e6d0bde5.jpg", "secret": "1/144", "no": 13}], "title": "Nyota's <em>Fluffy Life</em>", "vol": 1, "blurb": "Where it all began — soft days, sleepy cats and quiet daydreams."}];
 const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
-const KEY="nyota-tracker-v1";
-let state=load(), filter="all", query="";
-function load(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){d={}}return{owned:d.owned||{},wish:d.wish||{},notes:d.notes||{}}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* ---------- storage: the collection lives in collection.json on GitHub ---------- */
+const REPO="smithakolan/nyota-tracker", BRANCH="main", API=`https://api.github.com/repos/${REPO}/contents/collection.json`;
+const LEGACY="nyota-tracker-v1", CACHE="nyota-bar-cache", TKEY="nyota-bar-token";
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const norm=d=>({owned:(d&&d.owned)||{},wish:(d&&d.wish)||{},notes:(d&&d.notes)||{}});
+const parse=s=>{try{return JSON.parse(s||"null")}catch(e){return null}};
+let state=norm(parse(ls.get(CACHE))), filter="all", query="";
+let token=ls.get(TKEY)||"", isOwner=false, sha=null, saveTimer=null, dirty=false;
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
+
+async function pull(){
+  const r=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:token?{Accept:"application/vnd.github+json",Authorization:"Bearer "+token}:{Accept:"application/vnd.github+json"},cache:"no-store"});
+  if(r.status===404){sha=null;return null}
+  if(!r.ok){ // rate-limited or offline: fall back to the raw file
+    const raw=await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/collection.json?t=${Date.now()}`,{cache:"no-store"});
+    if(!raw.ok) throw new Error("load "+r.status); return raw.json();
+  }
+  const j=await r.json(); sha=j.sha; return JSON.parse(b64d(j.content));
+}
+async function put(){
+  const body={message:"Update collection",content:b64e(JSON.stringify(state,null,1)),branch:BRANCH}; if(sha) body.sha=sha;
+  const go=()=>fetch(API,{method:"PUT",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  let r=await go();
+  if(r.status===409||r.status===422){ const cur=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+token},cache:"no-store"}); if(cur.ok){sha=(await cur.json()).sha;body.sha=sha} r=await go(); }
+  if(!r.ok) throw new Error("save "+r.status);
+  sha=(await r.json()).content.sha;
+}
+function setSync(s){const el=$("#sync");if(!el)return;el.dataset.s=s;el.textContent={view:"view only",pending:"saving…",saving:"saving…",saved:"saved",error:"not saved — retrying",offline:"offline"}[s]||""}
+async function flush(){
+  if(!isOwner||!dirty) return; dirty=false; setSync("saving");
+  try{await put();setSync(dirty?"pending":"saved")}catch(e){dirty=true;setSync("error");clearTimeout(saveTimer);saveTimer=setTimeout(flush,5000)}
+}
+function save(){
+  ls.set(CACHE,JSON.stringify(state));
+  if(!isOwner) return;
+  dirty=true; setSync("pending"); clearTimeout(saveTimer); saveTimer=setTimeout(flush,1200);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+async function verify(t){
+  const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+t}});
+  if(!r.ok) return false; const j=await r.json(); return !!(j.permissions&&j.permissions.push);
+}
+function mergeIn(d){ // combine shelves: keep the higher count, keep every wish & note
+  d=norm(d); for(const k in d.owned) state.owned[k]=Math.max(state.owned[k]||0,d.owned[k]);
+  for(const k in d.wish) if(!state.owned[k]) state.wish[k]=1;
+  for(const k in d.notes) if(!state.notes[k]) state.notes[k]=d.notes[k];
+}
+async function boot(){
+  if(token){ try{isOwner=await verify(token)}catch(e){isOwner=false}
+    if(!isOwner){ls.del(TKEY);token="";toast("That GitHub key stopped working — reconnect to edit.")} }
+  document.body.classList.toggle("owner",isOwner); footerMode();
+  try{
+    const remote=await pull();
+    state=norm(remote);
+    const legacy=parse(ls.get(LEGACY));
+    if(isOwner&&legacy&&Object.keys(legacy.owned||{}).length){ mergeIn(legacy); ls.del(LEGACY); save(); toast("Your earlier ticks were added to GitHub."); }
+    else if(isOwner&&!remote){ save(); }
+    ls.set(CACHE,JSON.stringify(state));
+    setSync(isOwner?"saved":"view");
+  }catch(e){ setSync("offline"); }
+  render(); windows();
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const pic=(f,w)=>IMG+f+"?width="+w;
@@ -321,7 +383,7 @@ $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
 function find(id){for(const s of SERIES)for(const i of s.items)if(i.id===id)return[i,s]}
 function quick(id){
   const[i,s]=find(id);
-  if(state.owned[id]){openSpot(id);return}
+  if(!isOwner||state.owned[id]){openSpot(id);return}
   state.owned[id]=1;delete state.wish[id];save();keepScroll(render);celebrate(i,s);
 }
 function celebrate(i,s){
@@ -344,13 +406,14 @@ function drawSpot(){
       <button class="nav" id="nx" aria-label="Next">›</button></div>
     <div class="sinfo">
       <h3>${esc(i.name)}</h3>
-      <div class="sub">${o?(o>1?`on your shelf · ${o-1} to trade`:"on your shelf"):"not on your shelf yet"}</div>
-      <button class="own ${o?"on":""}" id="own">${o?"✓ In my collection":"Add to my shelf"}</button>
+      <div class="sub">${!isOwner?(o?"on Smitha's shelf":"not on the shelf yet"):o?(o>1?`on your shelf · ${o-1} to trade`:"on your shelf"):"not on your shelf yet"}</div>
+      ${isOwner?`<button class="own ${o?"on":""}" id="own">${o?"✓ In my collection":"Add to my shelf"}</button>
       ${o?`<div class="extras"><button class="step" id="m">−</button><b>${o}</b><button class="step" id="p">+</button><span>owned</span></div>
         <input id="nt" maxlength="60" placeholder="add a note — where she came from…" value="${esc(state.notes[cur]||"")}">`
-        :`<button class="heart" id="wl">${HEART(w)} ${w?"on your wishlist":"add to wishlist"}</button>`}
+        :`<button class="heart" id="wl">${HEART(w)} ${w?"on your wishlist":"add to wishlist"}</button>`}`:""}
     </div>`;
   $("#sx").onclick=closeSpot;$("#pv").onclick=()=>step(-1);$("#nx").onclick=()=>step(1);
+  if(!isOwner) return;
   $("#own").onclick=()=>{ if(o){state.owned[cur]=0;delete state.owned[cur]}else{state.owned[cur]=1;delete state.wish[cur];celebrate(i,s)} save();drawSpot() };
   if(o){ $("#m").onclick=()=>{o-1?state.owned[cur]=o-1:delete state.owned[cur];save();drawSpot()}; $("#p").onclick=()=>{state.owned[cur]=Math.min(99,o+1);save();drawSpot()};
     $("#nt").onchange=e=>{const v=e.target.value.trim();v?state.notes[cur]=v:delete state.notes[cur];save()} }
@@ -368,16 +431,44 @@ $("#spot").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.change
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(c=>c.classList.toggle("on",c===b));filter=b.dataset.f;render();$("#list").scrollIntoView({behavior:"smooth"})});
 $("#sbtn").onclick=()=>{$("#sfield").classList.toggle("open");if($("#sfield").classList.contains("open"))$("#q").focus()};
 $("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+function footerMode(){
+  $("#foot").innerHTML=isOwner
+    ?`Tap a figure to step into the spotlight · tap ＋ to shelve her in one go<br>Saved to GitHub · <button id="exp">Download a copy</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button>·<button id="out">Disconnect this device</button><br>`
+    :`Tap any figure for a closer look<br><button id="conn">Smitha? Connect GitHub to edit</button><br>`;
+  bindFoot();
+}
+function bindFoot(){
+if($("#conn")) $("#conn").onclick=connectSheet;
+if($("#out")) $("#out").onclick=()=>{ls.del(TKEY);token="";isOwner=false;document.body.classList.remove("owner");footerMode();setSync("view");render();toast("This device is now view-only.")};
+if(!$("#exp")) return;
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`nyota-bar-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("Backup saved.")};
 $("#imp").onclick=()=>$("#file").click();
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state={owned:d.owned,wish:d.wish||{},notes:d.notes||{}};save();render();windows();toast("Collection restored.")}).catch(()=>toast("That file didn't work."));e.target.value=""};
-$("#rst").onclick=()=>{$("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Start over</div><h3>Clear every shelf?</h3><p>This removes every figure, wish and note saved in this browser. Back up first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep</button><button class="btn pri" id="ok">Clear</button></div>`;$("#sbg").classList.add("show");$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state={owned:{},wish:{},notes:{}};save();closeSheet();render();windows();toast("Fresh shelves.")}};
+$("#rst").onclick=()=>{$("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Start over</div><h3>Clear every shelf?</h3><p>This removes every figure, wish and note from your collection on GitHub, on every device. Download a copy first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep</button><button class="btn pri" id="ok">Clear</button></div>`;$("#sbg").classList.add("show");$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state={owned:{},wish:{},notes:{}};save();closeSheet();render();windows();toast("Fresh shelves.")}};
+}
 function closeSheet(){$("#sbg").classList.remove("show")}
 $("#sbg").onclick=e=>{if(e.target.id==="sbg")closeSheet()};
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2000)}
 function fx(){for(let k=0;k<26;k++){const d=document.createElement("div");d.className="fx";d.textContent="✦";d.style.left=Math.random()*100+"vw";d.style.fontSize=(10+Math.random()*16)+"px";d.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
 
-windows();render();
+function connectSheet(){
+  $("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Owner sign-in</div><h3>Connect GitHub</h3>
+    <ol style="padding-left:18px;line-height:1.55;font-size:.9rem;margin:10px 0">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+      <li>Name it <b>Nyota Bar</b> and pick an expiration (up to a year).</li>
+      <li>Repository access: <b>Only select repositories</b> → <b>nyota-tracker</b>.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+      <li>Generate, copy it, and paste it below.</li></ol>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;border:0;border-bottom:1px solid var(--ink);background:none;font:1rem var(--sans);padding:8px 2px;outline:0">
+    <p style="font-size:1rem">The key stays in this browser only. Do this once on each device you edit from.</p>
+    <div class="btns"><button class="btn" id="x">Cancel</button><button class="btn pri" id="ok">Connect</button></div>`;
+  $("#sbg").classList.add("show");$("#x").onclick=closeSheet;
+  $("#ok").onclick=async()=>{const t=$("#tok").value.trim();if(!t)return;$("#ok").textContent="Checking…";
+    let ok=false;try{ok=await verify(t)}catch(e){}
+    if(!ok){$("#ok").textContent="Connect";toast("That key didn't work — check the steps.");return}
+    ls.set(TKEY,t);token=t;closeSheet();toast("Connected. Your shelf now saves to GitHub.");boot()};
+}
+render();windows();boot();
 </script>
 </body>
 </html>
