@@ -3,422 +3,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Nyota Collection ☁️</title>
-<meta name="theme-color" content="#fde8ef">
+<title>Nyota's Little World ☁️</title>
+<meta name="theme-color" content="#cfe5fa">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#fff7f2; --ink:#5b4a5e; --soft:#9a8a9c; --pink:#f7a8c1; --pink2:#fde8ef;
-    --blue:#a9d4f5; --blue2:#e6f3fd; --lav:#cdb8f2; --lav2:#f1eafd; --mint:#a8e3c9;
-    --butter:#ffe7a3; --card:#ffffff; --line:#f1e4e8; --gold:#f5c35b;
-    --r:22px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0}
-  body{
-    font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);
-    background-image:
-      radial-gradient(circle at 10% 0%, #fde8ef 0, transparent 40%),
-      radial-gradient(circle at 90% 10%, #e6f3fd 0, transparent 40%),
-      radial-gradient(circle at 50% 100%, #f1eafd 0, transparent 50%);
-    background-attachment:fixed;min-height:100vh;
-  }
-  h1,h2,h3,.fred{font-family:Fredoka,Nunito,sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+:root{
+  --ink:#4a4560; --soft:#8c87a3; --cream:#fffaf3; --cloud:#ffffff;
+  --sky1:#bfdcf7; --sky2:#e3f0fc; --peach:#fde7dc; --blush:#f6b8c6; --gold:#f2c45a;
+  --line:rgba(74,69,96,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 420px,var(--cream) 900px,var(--peach) 100%) fixed}
+.hand{font-family:Gaegu,cursive}
+.fred,h1,h2,h3{font-family:Fredoka,Nunito,sans-serif}
 
-  /* floating clouds */
-  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .cloud{position:absolute;opacity:.55;animation:drift linear infinite}
-  @keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
-  main,header{position:relative;z-index:1}
+/* ---------- sky ---------- */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cl{position:absolute;animation:drift linear infinite;opacity:.9;filter:drop-shadow(0 6px 10px rgba(120,160,210,.18))}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+.tw{position:absolute;color:#fff;animation:tw 3s ease-in-out infinite;font-size:12px}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+main,header{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 80px}
 
-  header{text-align:center;padding:18px 0 8px}
-  .logo{display:inline-flex;align-items:center;gap:10px}
-  h1{font-size:clamp(2rem,6vw,3rem);margin:6px 0 2px;font-weight:700;letter-spacing:.5px;
-     background:linear-gradient(90deg,#e88aab,#a58ae0,#7cb8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{color:var(--soft);margin:0 0 14px;font-size:.98rem}
+/* ---------- header ---------- */
+header{text-align:center;padding:34px 16px 6px}
+.hero{position:relative;display:inline-block;padding:26px 46px 20px}
+.hero .bigcloud{position:absolute;inset:0;z-index:-1}
+.hero h1{margin:0;font-size:clamp(2.1rem,7vw,3.4rem);font-weight:700;color:#5b6fb0;letter-spacing:.5px;line-height:1.05}
+.hero h1 span{color:#e58aa6}
+.hero .sub{font-size:1.35rem;color:var(--soft);margin-top:2px}
+.cat-peek{position:absolute;right:6px;top:-22px;width:58px;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.meaning{display:inline-block;margin-top:8px;font-size:1.15rem;color:#6a7fb8;background:rgba(255,255,255,.55);padding:2px 14px;border-radius:99px}
 
-  /* summary */
-  .summary{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;
-    background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border:2px solid var(--line);
-    border-radius:28px;padding:18px 22px;box-shadow:0 10px 30px -18px #e3a3b9}
-  .ring{width:108px;height:108px;position:relative}
-  .ring svg{transform:rotate(-90deg)}
-  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fredoka}
-  .ring .num b{font-size:1.6rem;line-height:1}
-  .ring .num span{font-size:.75rem;color:var(--soft)}
-  .stats{display:flex;flex-wrap:wrap;gap:10px}
-  .stat{background:var(--pink2);border-radius:16px;padding:8px 14px;min-width:92px}
-  .stat:nth-child(2){background:var(--blue2)} .stat:nth-child(3){background:var(--lav2)} .stat:nth-child(4){background:#fff4d6}
-  .stat b{font-family:Fredoka;font-size:1.35rem;display:block;line-height:1.1}
-  .stat span{font-size:.78rem;color:var(--soft)}
+/* ---------- summary ---------- */
+.summary{margin:20px auto 0;max-width:760px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+  border-radius:40px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  box-shadow:0 18px 40px -26px rgba(80,110,170,.6)}
+.ring{width:120px;height:120px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:700 1.8rem/1 Fredoka;color:#5b6fb0}
+.ring span{font:1.05rem Gaegu;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{border-radius:22px;padding:10px 8px;text-align:center;background:#eef5fd}
+.stat:nth-child(2){background:#fdeef2}.stat:nth-child(3){background:#f1edfb}.stat:nth-child(4){background:#fff5dc}
+.stat b{display:block;font:600 1.5rem Fredoka}
+.stat span{font:1.02rem Gaegu;color:var(--soft)}
 
-  /* toolbar */
-  .toolbar{position:sticky;top:0;z-index:5;margin:18px -16px 6px;padding:10px 16px;
-    background:rgba(255,247,242,.88);backdrop-filter:blur(10px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .search{flex:1 1 200px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px}
-  .search input{border:0;outline:0;font:inherit;color:inherit;width:100%;background:transparent}
-  .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:600 .88rem Nunito;color:var(--ink);cursor:pointer;transition:.15s}
-  .chip:hover{border-color:var(--pink)}
-  .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
-  .iconbtn{border:2px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:1.05rem}
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:6;margin:22px -16px 0;padding:10px 16px 8px;
+  background:linear-gradient(180deg,rgba(227,240,252,.95),rgba(227,240,252,.85));backdrop-filter:blur(10px)}
+.trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1120px;margin:0 auto}
+.search{flex:1 1 220px;display:flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:9px 16px;box-shadow:0 4px 14px -10px rgba(80,110,170,.6)}
+.search input{border:0;outline:0;font:inherit;color:inherit;background:transparent;width:100%}
+.chip{border:0;background:#fff;border-radius:99px;padding:9px 15px;font:600 .9rem Nunito;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -10px rgba(80,110,170,.6);transition:.15s}
+.chip.on{background:#5b6fb0;color:#fff}
+.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1120px;margin:8px auto 0;padding-bottom:2px}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font:600 .82rem Nunito;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.7);white-space:nowrap}
+.jump a small{color:var(--soft);margin-left:4px}
+.jump a.done{background:#fff3cf}
 
-  /* series nav */
-  .jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
-  .jump::-webkit-scrollbar{display:none}
-  .jump a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:.82rem;font-weight:600;white-space:nowrap}
-  .jump a small{color:var(--soft);font-weight:600;margin-left:4px}
-  .jump a.done{background:#eafaf2;border-color:var(--mint)}
+/* ---------- series ---------- */
+.series{margin-top:34px;scroll-margin-top:120px;border-radius:34px;padding:22px 18px 20px;position:relative;overflow:hidden;
+  background:var(--bg);box-shadow:0 20px 40px -32px rgba(60,70,120,.55)}
+.series::before{content:"";position:absolute;inset:0;background:var(--deco);pointer-events:none;opacity:.9}
+.series>*{position:relative}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 4px 16px}
+.shead .kicker{font:1.15rem Gaegu;color:var(--accent);opacity:.9}
+.shead h2{margin:0;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:600;color:var(--title)}
+.shead .meta{font-size:.84rem;color:var(--meta);margin-top:2px}
+.prog{display:flex;align-items:center;gap:10px;font:600 1rem Fredoka;color:var(--title)}
+.bar{width:150px;height:12px;border-radius:99px;background:rgba(255,255,255,.65);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s}
+.full{display:inline-block;margin-left:6px;font:700 .8rem Fredoka;background:#fff3cf;color:#a3741a;padding:3px 10px;border-radius:99px;vertical-align:middle}
 
-  /* series */
-  .series{margin:26px 0 8px;scroll-margin-top:80px}
-  .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-  .shead h2{margin:0;font-size:1.35rem;font-weight:600;display:flex;align-items:center;gap:8px}
-  .shead .meta{color:var(--soft);font-size:.84rem;margin-top:2px}
-  .bar{height:10px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden;width:160px}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:99px;transition:width .4s}
-  .sprog{display:flex;align-items:center;gap:8px;font-family:Fredoka;font-size:.95rem}
-  .complete-badge{background:var(--mint);color:#2f6b52;border-radius:99px;padding:2px 10px;font-size:.75rem;font-family:Fredoka}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:26px;padding:8px 8px 12px;cursor:pointer;position:relative;user-select:none;
+  box-shadow:0 10px 22px -16px rgba(60,70,120,.6);transition:transform .18s, box-shadow .18s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 30px -18px rgba(60,70,120,.6)}
+.card:active{transform:scale(.97)}
+.ph{aspect-ratio:1/1;border-radius:20px;overflow:hidden;position:relative;background:#f1f4fa}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s, transform .35s, opacity .35s}
+.card:not(.owned) .ph img{filter:grayscale(1) brightness(1.08) contrast(.8);opacity:.55}
+.card:not(.owned) .ph::after{content:"still daydreaming…";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:1.05rem Gaegu;color:#7a7590}
+.card.owned .ph img{transform:scale(1.02)}
+.no{position:absolute;top:8px;left:10px;font:700 .72rem Fredoka;color:#fff;background:rgba(74,69,96,.35);padding:2px 8px;border-radius:99px;z-index:2}
+.stamp{position:absolute;top:6px;right:6px;width:40px;height:40px;z-index:2;opacity:0;transform:scale(.4) rotate(-20deg);transition:.25s}
+.card.owned .stamp{opacity:1;transform:scale(1) rotate(-10deg);animation:stamp .4s}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-30deg);opacity:0}70%{transform:scale(.9) rotate(-8deg)}}
+.dupe{position:absolute;bottom:8px;right:8px;font:700 .75rem Fredoka;color:#fff;background:#8b7fd1;padding:2px 9px;border-radius:99px;z-index:2}
+.nm{font:500 1rem/1.2 Fredoka;margin:10px 6px 0}
+.note{font:1rem Gaegu;color:var(--soft);margin:2px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{position:absolute;bottom:10px;right:8px;border:0;background:none;cursor:pointer;font-size:1.05rem;padding:4px;opacity:.35;transition:.15s}
+.heart.on{opacity:1}.heart:hover{transform:scale(1.2)}
+.card.secret{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ffe48f,#f3b4c9,#b9c9ff,#ffe48f) border-box;border:3px solid transparent}
+.sbadge{position:absolute;left:8px;bottom:8px;z-index:2;font:700 .7rem Fredoka;color:#8a5a00;background:linear-gradient(90deg,#ffe08a,#ffc96b);padding:3px 9px;border-radius:99px}
+.card.secret:not(.owned) .ph::after{content:"a secret wish ✦"}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:10px;cursor:pointer;
-    transition:transform .15s, box-shadow .15s, border-color .15s;user-select:none;display:flex;flex-direction:column}
-  .card:hover{transform:translateY(-3px);box-shadow:0 12px 22px -14px #d38aa6}
-  .card:active{transform:scale(.97)}
-  .art{aspect-ratio:1/1;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-  .art .emo{font-size:2.6rem;filter:saturate(.85);transition:.25s}
-  .art .num{position:absolute;top:6px;left:8px;font:600 .72rem Fredoka;color:rgba(91,74,94,.55)}
-  .card .name{font-family:Fredoka;font-weight:500;font-size:.98rem;margin:8px 2px 2px;line-height:1.2}
-  .card .sub{font-size:.74rem;color:var(--soft);margin:0 2px}
-  .card:not(.owned) .art{filter:grayscale(.55) opacity(.75)}
-  .card:not(.owned) .emo{opacity:.55}
-  .card.owned{border-color:var(--pink);box-shadow:0 8px 18px -12px #e88aab}
-  .check{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px dashed #e5cfd7;
-    display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:.2s;z-index:2}
-  .card.owned .check{background:var(--pink);border:2px solid #fff;color:#fff;animation:pop .35s}
-  @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
-  .heart{position:absolute;bottom:10px;right:10px;border:0;background:transparent;font-size:1.05rem;cursor:pointer;opacity:.35;padding:4px;transition:.15s}
-  .heart.on{opacity:1}
-  .heart:hover{transform:scale(1.2)}
-  .secret{position:absolute;bottom:8px;left:8px;background:linear-gradient(90deg,#ffd978,#f5b65b);color:#7a4a00;font:600 .66rem Fredoka;padding:2px 8px;border-radius:99px;z-index:2}
-  .dupe{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--lav);color:#fff;font:600 .68rem Fredoka;padding:1px 8px;border-radius:99px;z-index:2}
-  .custom-x{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#f39cb3;color:#fff;font-size:.7rem;cursor:pointer;display:none}
-  .card:hover .custom-x{display:block}
+.empty{text-align:center;padding:60px 0;font:1.4rem Gaegu;color:var(--soft)}
+footer{text-align:center;margin-top:46px;color:var(--soft);font-size:.82rem;line-height:1.7}
+footer .hand{font-size:1.25rem;color:#6a7fb8}
+footer button{border:0;background:none;color:#c26b8c;font:inherit;text-decoration:underline;cursor:pointer;padding:0 4px}
 
-  .empty{text-align:center;color:var(--soft);padding:40px 0}
-  footer{text-align:center;color:var(--soft);font-size:.8rem;margin-top:40px;line-height:1.6}
-  footer button{font:inherit;color:#c9729a;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 4px}
+/* ---------- sheet ---------- */
+.sbg{position:fixed;inset:0;background:rgba(60,64,100,.35);backdrop-filter:blur(3px);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sbg.show{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:440px;border-radius:34px 34px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:up .25s;max-height:92vh;overflow:auto}
+@media(min-width:620px){.sbg{align-items:center}.sheet{border-radius:34px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .big{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:26px;display:block;background:#eef2f8}
+.sheet h3{margin:14px 0 0;font-size:1.4rem}
+.sheet .from{font:1.1rem Gaegu;color:var(--soft)}
+.row{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.step{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px -8px rgba(60,70,120,.6)}
+.row b{font:600 1.5rem Fredoka;min-width:26px;text-align:center}
+.row .hint{font:1.05rem Gaegu;color:var(--soft)}
+.sheet label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
+.sheet input{width:100%;font:inherit;color:inherit;border:0;border-radius:16px;padding:11px 14px;background:#fff;outline:2px solid transparent}
+.sheet input:focus{outline-color:#b9cdf2}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:18px;padding:13px;font:600 1rem Fredoka;cursor:pointer;background:#eef2f8;color:var(--ink)}
+.btn.pri{background:#5b6fb0;color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#fff;color:var(--ink);padding:10px 20px;border-radius:99px;font:1.2rem Gaegu;z-index:30;transition:.3s;box-shadow:0 10px 30px -12px rgba(60,70,120,.6);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.fx{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(400deg);opacity:.1}}
 
-  /* sheet */
-  .sheet-bg{position:fixed;inset:0;background:rgba(91,74,94,.35);z-index:20;display:none;align-items:flex-end;justify-content:center}
-  .sheet-bg.show{display:flex}
-  .sheet{background:#fff;width:100%;max-width:460px;border-radius:28px 28px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .25s}
-  @media(min-width:600px){.sheet-bg{align-items:center}.sheet{border-radius:28px}}
-  @keyframes up{from{transform:translateY(40px);opacity:0}}
-  .sheet h3{margin:0 0 4px;font-size:1.3rem}
-  .sheet p{margin:0 0 14px;color:var(--soft);font-size:.9rem}
-  .sheet .row{display:flex;gap:10px;align-items:center;margin:10px 0}
-  .sheet label{font-size:.85rem;font-weight:700;display:block;margin:10px 0 4px}
-  .sheet input,.sheet select,.sheet textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffafb;outline:0}
-  .sheet input:focus,.sheet select:focus,.sheet textarea:focus{border-color:var(--pink)}
-  .stepper{display:flex;align-items:center;gap:10px}
-  .stepper button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer}
-  .stepper b{font-family:Fredoka;font-size:1.3rem;min-width:24px;text-align:center}
-  .btns{display:flex;gap:10px;margin-top:18px}
-  .btn{flex:1;border:0;border-radius:16px;padding:12px;font:600 1rem Fredoka;cursor:pointer;background:var(--pink2);color:var(--ink)}
-  .btn.primary{background:var(--pink);color:#fff}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#5b4a5e;color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;z-index:30;transition:.3s;font-size:.9rem}
-  .toast.show{transform:translateX(-50%) translateY(0)}
-  .confetti{position:fixed;top:-20px;z-index:40;pointer-events:none;font-size:1.3rem;animation:fall 1.8s ease-in forwards}
-  @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
-
-  @media(max-width:560px){
-    .summary{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
-    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-    .bar{width:110px}
-  }
+@media(max-width:600px){
+  .summary{grid-template-columns:1fr;justify-items:center;border-radius:32px}
+  .stats{grid-template-columns:repeat(2,1fr);width:100%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .series{padding:18px 10px 14px;border-radius:28px}
+  .bar{width:100px}
+  .hero{padding:22px 28px 16px}
+  .search{flex-basis:100%;padding:8px 14px}
+  .chip{flex:1;padding:7px 6px;font-size:.82rem;white-space:nowrap}
+  .trow{gap:6px}
+}
 </style>
 </head>
 <body>
 <div class="sky" id="sky"></div>
 
 <header>
-  <div class="logo"><span style="font-size:2.2rem">☁️</span><span style="font-size:1.6rem">🐱</span></div>
-  <h1>My Nyota Collection</h1>
-  <p class="tag">a cozy little shelf for every fluffy moment</p>
+  <div class="hero">
+    <svg class="bigcloud" viewBox="0 0 400 170" preserveAspectRatio="none"><path fill="#fff" fill-opacity=".85" d="M58 160C18 160 0 132 12 106 2 78 26 52 58 58 66 22 110 6 140 28 162 2 214 0 236 28 262 6 314 12 322 48 362 42 396 70 386 100 400 132 372 162 336 160Z"/></svg>
+    <svg class="cat-peek" viewBox="0 0 64 52"><path fill="#fff" stroke="#4a4560" stroke-width="2.5" stroke-linejoin="round" d="M8 50C6 34 8 22 12 14L10 2 22 10C28 8 36 8 42 10L54 2 52 14C56 22 58 34 56 50Z"/><circle cx="24" cy="28" r="2.6" fill="#4a4560"/><circle cx="40" cy="28" r="2.6" fill="#4a4560"/><path d="M29 34q3 3 6 0" fill="none" stroke="#4a4560" stroke-width="2" stroke-linecap="round"/><ellipse cx="18" cy="35" rx="4" ry="2.4" fill="#f6b8c6" opacity=".7"/><ellipse cx="46" cy="35" rx="4" ry="2.4" fill="#f6b8c6" opacity=".7"/></svg>
+    <h1>Nyota's <span>Little World</span></h1>
+    <div class="sub hand">my blind box shelf, one daydream at a time</div>
+  </div>
+  <div><span class="meaning hand">✦ nyota means “star” in Swahili ✦</span></div>
 </header>
 
-<main class="wrap" style="padding-top:0">
+<main class="wrap">
   <section class="summary">
     <div class="ring">
-      <svg width="108" height="108" viewBox="0 0 108 108">
-        <circle cx="54" cy="54" r="46" fill="none" stroke="#f6e8ee" stroke-width="12"/>
-        <circle id="ringFg" cx="54" cy="54" r="46" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="transition:stroke-dashoffset .6s"/>
-        <defs><linearGradient id="g"><stop offset="0" stop-color="#f7a8c1"/><stop offset="1" stop-color="#a58ae0"/></linearGradient></defs>
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#edf1f9" stroke-width="13"/>
+        <circle id="ringFg" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="transition:stroke-dashoffset .7s"/>
+        <defs><linearGradient id="rg"><stop offset="0" stop-color="#9fc4f2"/><stop offset=".6" stop-color="#b9a7ec"/><stop offset="1" stop-color="#f6b8c6"/></linearGradient></defs>
       </svg>
       <div class="num"><b id="pct">0%</b><span>collected</span></div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="sOwned">0</b><span>owned</span></div>
+      <div class="stat"><b id="sOwned">0</b><span>on my shelf</span></div>
       <div class="stat"><b id="sTotal">0</b><span>released</span></div>
-      <div class="stat"><b id="sSets">0</b><span>sets complete</span></div>
-      <div class="stat"><b id="sSecrets">0</b><span>secrets ✨</span></div>
+      <div class="stat"><b id="sSets">0</b><span>full sets</span></div>
+      <div class="stat"><b id="sSec">0</b><span>secrets ✦</span></div>
     </div>
   </section>
 
   <div class="toolbar">
-    <label class="search">🔍<input id="q" type="search" placeholder="Search figures…" autocomplete="off"></label>
-    <div class="chips" id="filters">
+    <div class="trow">
+      <label class="search">☁️<input id="q" type="search" placeholder="Find a figure…" autocomplete="off"></label>
       <button class="chip on" data-f="all">All</button>
       <button class="chip" data-f="owned">Have</button>
       <button class="chip" data-f="missing">Need</button>
-      <button class="chip" data-f="wish">💗 Wishlist</button>
+      <button class="chip" data-f="wish">💗 Wishes</button>
     </div>
-    <button class="iconbtn" id="addBtn" title="Add a figure">＋</button>
+    <nav class="jump" id="jump"></nav>
   </div>
-  <nav class="jump" id="jump"></nav>
 
   <div id="list"></div>
 
   <footer>
-    Tap a figure to mark it as yours · tap again for duplicates &amp; notes · 💗 to wishlist<br>
-    Your collection saves in this browser.
-    <button id="exportBtn">Back up</button>·<button id="importBtn">Restore</button>·<button id="resetBtn">Reset</button><br>
-    Fan-made tracker · Nyota is a POP MART character by Kaka · not affiliated with POP MART
+    <div class="hand">tap a figure to bring her home · tap again for extras &amp; notes · 💗 to wish</div>
+    Your shelf saves in this browser. <button id="exp">Back up</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button><br>
+    Personal fan tracker · Nyota by Kaka for POP MART · photos via TOYSEZ
   </footer>
 </main>
 
-<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+<div class="sbg" id="sbg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
-<input type="file" id="fileIn" accept="application/json" hidden>
+<input type="file" id="file" accept="application/json" hidden>
 
 <script>
-/* ---------- Catalogue ---------- */
-const SERIES = [
-  { id:"fluffy", name:"Fluffy Life", type:"Blind box figures", date:"2024-02-15", emoji:"☁️", hue:["#fde8ef","#ffd6e3"],
-    figs:["Home","A Brief Escape","See Love","Unknown Road","Our Secret","Warm Sunlight","Daze","Little Mountain","Lost Star","Calling","Brave Together","Kitten Hug"],
-    secret:[["Cotton Candy Daydream","1/144"]], icons:["🏡","🎈","💕","🛤️","🤫","🌞","😶‍🌫️","⛰️","⭐","📞","🤝","🐱","🍭"] },
-  { id:"growing", name:"Growing up by Your Way", type:"Blind box figures", date:"2024-12-05", emoji:"🌱", hue:["#eafaf2","#cff0de"],
-    figs:["Feeling","Childhood","Dream","Growing up","Friends","Poem","Hi","Thinking","Hidden Love","Time","Road","Into My Heart"],
-    secret:[["Fly to Your Own Mountain","1/144"]], icons:["🫧","🧸","💭","🌱","👭","📜","👋","🤔","💌","⏳","🛣️","💗","🏔️"] },
-  { id:"seasons", name:"I Am the Seasons", type:"Blind box figures", date:"2025-07-24", emoji:"🍂", hue:["#fff4d6","#ffe6b0"],
-    figs:["Genesis","Spring Wisteria","Bamboo After Rain","Sun Seeker","Blue Skies Ahead","Summer Murmurs","Cloud Watcher","Autumn Glow","Hidden in Autumn","Forest Tapestry","Life of Leisure","Snowfall Bliss"],
-    secret:[["Walking into Spring","1/144"]], icons:["🌸","💜","🎋","🌻","🩵","🍉","☁️","🍁","🍂","🌲","🍵","❄️","🌷"] },
-  { id:"stars", name:"We are All Stars", type:"Blind box figures", date:"2025-12-11", emoji:"🌟", hue:["#f1eafd","#ddd0fb"],
-    figs:["Sanctuary Star","Reminiscence Star","Meteor Shower","Mirrorlight Star","Nightlight Star","Wishing Star","Wayfinder Star","Fable Star","Bounty Star","Life-bearing Star","Halo Star","Melody Star"],
-    secret:[["Dreamcatcher Star","1/144"]], icons:["🛖","📷","☄️","🪞","🕯️","🌠","🧭","📖","🧺","🌿","😇","🎵","🕸️"] },
-  { id:"golden", name:"The Golden Gallop", type:"Multi-IP series (Nyota figure)", date:"2026-01", emoji:"🐴", hue:["#fff4d6","#ffe08a"],
-    figs:["Pegasus Unbound"], secret:[], icons:["🦄"] },
-  { id:"moments", name:"Where Moments Meet", type:"Vinyl plush pendants", date:"2026-04-30", emoji:"🎀", hue:["#e6f3fd","#cbe6fb"],
-    figs:["Hopscotch","Hi Lumi","Happy Harvest","Star Catcher","Goodnight Kitty","3PM","Let's Draw","Sunny Nap"],
-    secret:[["Spring Outing","1/72"]], icons:["🦶","👋","🌾","✨","😴","🫖","🖍️","☀️","🧺"] },
-  { id:"maruko", name:"Nyota × Chibi Maruko-chan", type:"Blind box figures (collab)", date:"2026-08", emoji:"🎒", hue:["#ffe9e3","#ffd2c6"],
-    figs:["Focus on Sleep","Grow Taller","The Best Grandpa","Soo Lucky","Marathons Are the Worst","Eat Well","That's My Sister","Daydreaming","Rest Day","My No.1 Friend","My Name is Maruko","I'm Rich"],
-    secret:[["Here Comes the Wind","1/144"]], icons:["💤","📏","👴","🍀","🏃","🍙","👧","💭","🛋️","🫶","📛","💰","🍃"] },
-  { id:"specials", name:"Specials & Plush Pendants", type:"Single releases", date:"", emoji:"💝", hue:["#fde8ef","#f1eafd"],
-    figs:["Love Comes with the Wind Figure","Nyota × Chibi Maruko-chan Plush Doll Pendant","Kitten Love Plush Doll Pendant"],
-    secret:[], icons:["🌬️","🎒","😺"] },
-];
+const IMG = "https://cdn.shopify.com/s/files/1/0561/4606/7644/files/";
+const SERIES = [{"id": "fluffy", "name": "Nyota's Fluffy Life", "short": "Fluffy Life", "icon": "☁️", "date": "2024-02-15", "items": [{"id": "fluffy:home", "name": "Home", "img": "1_1_ab6bf6a8-65bf-4b9a-badf-261525aed5e7.jpg", "no": 1}, {"id": "fluffy:a-brief-escape", "name": "A Brief Escape", "img": "2_1_04714900-e69d-48d0-b343-63351a3cddd8.jpg", "no": 2}, {"id": "fluffy:see-love", "name": "See Love", "img": "3_2_cc6a4eb3-48cc-424b-b4f0-67a1f6492b4d.jpg", "no": 3}, {"id": "fluffy:unknown-road", "name": "Unknown Road", "img": "4_1_a7f32e98-60f2-4df5-a85c-e8d9d03eb414.jpg", "no": 4}, {"id": "fluffy:our-secret", "name": "Our Secret", "img": "5_1_faa7d957-4e0f-47b7-9034-8ed731ace47d.jpg", "no": 5}, {"id": "fluffy:warm-sunlight", "name": "Warm Sunlight", "img": "6_1_9d4ae001-ffad-42f2-90ed-881e8bc112ed.jpg", "no": 6}, {"id": "fluffy:daze", "name": "Daze", "img": "7_1_400fe5e4-fc3f-4a48-b81b-576c440ac94d.jpg", "no": 7}, {"id": "fluffy:little-mountain", "name": "Little Mountain", "img": "8_1_546e00dd-e40d-4532-a1fe-f6976e932169.jpg", "no": 8}, {"id": "fluffy:lost-star", "name": "Lost Star", "img": "9_2_f02630db-bee8-4a9e-bc78-16cca57d3ef4.jpg", "no": 9}, {"id": "fluffy:calling", "name": "Calling", "img": "10_1_37b65e16-6e50-44c3-a68a-a48f9aafad80.jpg", "no": 10}, {"id": "fluffy:brave-together", "name": "Brave Together", "img": "11_1_18023aaf-6a78-4d9d-9e4a-43baa10d4ebf.jpg", "no": 11}, {"id": "fluffy:kitten-hug", "name": "Kitten Hug", "img": "12_1_9cd3c733-9a98-4bef-b30c-1c99e64cd134.jpg", "no": 12}, {"id": "fluffy:cotton-candy-daydream", "name": "Cotton Candy Daydream", "img": "13_5_ee5db66e-7b4b-4c83-b905-b938e6d0bde5.jpg", "secret": "1/144", "no": 13}]}, {"id": "growing", "name": "Growing up by Your Way", "short": "Growing Up", "icon": "🌱", "date": "2024-12-05", "items": [{"id": "growing:road", "name": "Road", "img": "1_3_eddba40f-dbb2-4849-9f78-f31c37dd400c.jpg", "no": 1}, {"id": "growing:thinking", "name": "Thinking", "img": "2_3_1eb1c272-e166-463d-8107-091bb7f731f4.jpg", "no": 2}, {"id": "growing:feeling", "name": "Feeling", "img": "3_3_c77011e7-a5c3-4c38-b8af-bb56b01e0d1f.jpg", "no": 3}, {"id": "growing:friends", "name": "Friends", "img": "4_3_5edd2ddb-2eaa-4d93-b2ba-d9519809611f.jpg", "no": 4}, {"id": "growing:into-my-heart", "name": "Into My Heart", "img": "5_3_88f4d6e4-cf60-4cf2-97b4-a63eff98326b.jpg", "no": 5}, {"id": "growing:dream", "name": "Dream", "img": "6_3_e38f84b5-9f8e-4f1e-8d1d-d4f292233269.jpg", "no": 6}, {"id": "growing:hi", "name": "Hi", "img": "7_3_105c0990-b758-4e4b-88b5-08071db67fcd.jpg", "no": 7}, {"id": "growing:poem", "name": "Poem", "img": "8_3_fbdb92bf-4a1a-4235-b2be-c0721500cea6.jpg", "no": 8}, {"id": "growing:growing-up", "name": "Growing up", "img": "9_3_3bc6dd46-2690-48aa-8ee7-c8c53c74912c.jpg", "no": 9}, {"id": "growing:childhood", "name": "Childhood", "img": "10_3_ea886592-ec30-4c3c-a8e7-0188ce7a7b79.jpg", "no": 10}, {"id": "growing:time", "name": "Time", "img": "11_3_2684ec60-6006-4d0a-9b49-334291b26baf.jpg", "no": 11}, {"id": "growing:hidden-love", "name": "Hidden Love", "img": "12_1_4e17093e-ce8d-40a4-bd54-cf3490409374.jpg", "no": 12}, {"id": "growing:fly-to-your-own-mountain", "name": "Fly to Your Own Mountain", "img": "13_2_a32598a4-4804-46b2-910c-800c6a8e9aef.jpg", "secret": "1/144", "no": 13}]}, {"id": "seasons", "name": "I Am the Seasons", "short": "Seasons", "icon": "🍃", "date": "2025-07-24", "items": [{"id": "seasons:cloud-watcher", "name": "Cloud Watcher", "img": "1_1_a5212568-824e-486f-9367-bd70875d568c.jpg", "no": 1}, {"id": "seasons:life-of-leisure", "name": "Life of Leisure", "img": "2_1_33e74130-3d98-45df-9e71-05dc6deb3dda.jpg", "no": 2}, {"id": "seasons:snowfall-bliss", "name": "Snowfall Bliss", "img": "3_1_b98a3e55-4bd9-443a-b844-98c3bb59a115.jpg", "no": 3}, {"id": "seasons:forest-tapestry", "name": "Forest Tapestry", "img": "4_1_60f515db-39c9-4714-aa4e-1edadc1e6a4e.jpg", "no": 4}, {"id": "seasons:hidden-in-autumn", "name": "Hidden in Autumn", "img": "5_1_95544f04-b4c4-492e-bc25-d598456fe6c4.jpg", "no": 5}, {"id": "seasons:autumn-glow", "name": "Autumn Glow", "img": "6_1_70a9c01d-44c0-4bd2-89f4-ac867bb521d6.jpg", "no": 6}, {"id": "seasons:sun-seeker", "name": "Sun Seeker", "img": "7_1_c5ff911e-b4cf-455c-b9b3-ceac80dcbe4a.jpg", "no": 7}, {"id": "seasons:blue-skies-ahead", "name": "Blue Skies Ahead", "img": "8_1_8249622d-bdc8-4796-9fb0-8cd57a48af0a.jpg", "no": 8}, {"id": "seasons:summer-murmurs", "name": "Summer Murmurs", "img": "9_1_2115f5b0-5d46-48b6-97a3-15698e0a7b47.jpg", "no": 9}, {"id": "seasons:bamboo-after-rain", "name": "Bamboo After Rain", "img": "10_1_02504373-0659-4894-991e-ce731d841705.jpg", "no": 10}, {"id": "seasons:spring-wisteria", "name": "Spring Wisteria", "img": "11_1_cff9b8c0-488f-402a-99fc-bc5a28f79625.jpg", "no": 11}, {"id": "seasons:genesis", "name": "Genesis", "img": "12_1_e782e870-7175-416d-ae1f-b02b35764eb0.jpg", "no": 12}, {"id": "seasons:walking-into-spring", "name": "Walking into Spring", "img": "13_1f6f497f-1e26-4685-8b5e-650ef0f4ef2b.jpg", "secret": "1/144", "no": 13}]}, {"id": "stars", "name": "We are All Stars", "short": "All Stars", "icon": "⭐", "date": "2025-12-11", "items": [{"id": "stars:sanctuary-star", "name": "Sanctuary Star", "img": "1_1_139df57b-ab25-41a3-8e38-b57f99307deb.jpg", "no": 1}, {"id": "stars:reminiscence-star", "name": "Reminiscence Star", "img": "2_1_23201248-a5b9-416a-a1a4-58bdc2184b6d.jpg", "no": 2}, {"id": "stars:meteor-shower", "name": "Meteor Shower", "img": "3_1_8c44c0ee-9d84-4516-a0cf-40925bfeba40.jpg", "no": 3}, {"id": "stars:mirrorlight-star", "name": "Mirrorlight Star", "img": "4_1_4f29e354-1e30-4a0f-9863-0886d10d4dc2.jpg", "no": 4}, {"id": "stars:nightlight-star", "name": "Nightlight Star", "img": "5_1_104cf69d-d138-4c36-b40e-55b7bd4ff4f3.jpg", "no": 5}, {"id": "stars:wishing-star", "name": "Wishing Star", "img": "6_1_87a61349-01a4-45ff-b919-1095ba971805.jpg", "no": 6}, {"id": "stars:wayfinder-star", "name": "Wayfinder Star", "img": "7_1_f4627b24-2329-429e-b141-7f43a6ac61b8.jpg", "no": 7}, {"id": "stars:fable-star", "name": "Fable Star", "img": "8_1_6d2f887d-2355-490f-845d-d16a9aac96dc.jpg", "no": 8}, {"id": "stars:bounty-star", "name": "Bounty Star", "img": "9_1_e9b0adb9-4b89-4c56-be72-1405ea3ad4f4.jpg", "no": 9}, {"id": "stars:life-bearing-star", "name": "Life-bearing Star", "img": "10_1_9520129e-8fc7-4558-81c4-6badb190e544.jpg", "no": 10}, {"id": "stars:halo-star", "name": "Halo Star", "img": "11_1_2ed89104-b724-4d01-929a-694c6da922c0.jpg", "no": 11}, {"id": "stars:melody-star", "name": "Melody Star", "img": "12_1_04f17ab4-1cf5-4e1a-bf9e-3d2cce7cea5c.jpg", "no": 12}, {"id": "stars:dreamcatcher-star", "name": "Dreamcatcher Star", "img": "13_1_3a4ab53e-3b80-4bde-a186-31d843084a22.jpg", "secret": "1/144", "no": 13}]}, {"id": "maruko", "name": "Nyota × Chibi Maruko-chan", "short": "Maruko-chan", "icon": "🎒", "date": "2026-08", "items": [{"id": "maruko:i-m-rich", "name": "I'm Rich", "img": "2_2_2818d02b-e6a6-4e13-b673-1cd836296c32.jpg", "no": 1}, {"id": "maruko:my-name-is-maruko", "name": "My Name is Maruko", "img": "3_2_be507c76-c0c9-4a0c-8eb3-9b8c18582eb6.jpg", "no": 2}, {"id": "maruko:my-no-1-friend", "name": "My No.1 Friend", "img": "4_2_187d5f64-bfb0-4352-8e2b-95df18a08984.jpg", "no": 3}, {"id": "maruko:soo-lucky", "name": "Soo Lucky", "img": "5_2_4d71bce7-002e-4027-a0bb-d570a3468397.jpg", "no": 4}, {"id": "maruko:grow-taller", "name": "Grow Taller", "img": "6_2_cf7c0489-e021-4499-b02d-f423e685122f.jpg", "no": 5}, {"id": "maruko:rest-day", "name": "Rest Day", "img": "7_2_b7e38e73-2459-404b-900e-ad2053631cee.jpg", "no": 6}, {"id": "maruko:focus-on-sleep", "name": "Focus on Sleep", "img": "8_2_739cc5e9-545a-458f-950b-c175072eaa0d.jpg", "no": 7}, {"id": "maruko:eat-well", "name": "Eat Well", "img": "9_3_13662033-1226-4a6d-bdb4-0a3ecc56b618.jpg", "no": 8}, {"id": "maruko:that-s-my-sister", "name": "That's My Sister", "img": "10_2_a6d3fc32-87f9-4fa0-a75b-323a1d35d2c1.jpg", "no": 9}, {"id": "maruko:the-best-grandpa", "name": "The Best Grandpa", "img": "11_2_908f3555-bb94-4b9a-90f1-3236938c7718.jpg", "no": 10}, {"id": "maruko:daydreaming", "name": "Daydreaming", "img": "12_2_9a5fd436-fe8a-41e5-97b1-7d8ec15f369b.jpg", "no": 11}, {"id": "maruko:marathons-are-the-worst", "name": "Marathons Are the Worst", "img": "13_2_faafc415-b24e-4f11-82c8-fbedaee0083e.jpg", "no": 12}, {"id": "maruko:here-comes-the-wind", "name": "Here Comes the Wind", "img": "1_e0feb2cd-03fb-4c4a-b84c-dac2a497b683.jpg", "secret": "1/144", "no": 13}]}];
+
+const THEMES = {
+  fluffy:  {bg:"linear-gradient(160deg,#ffe9f0,#fbd9e6 60%,#f7e6ff)", accent:"#ef94b2", title:"#7a4a63", meta:"#a3809a", kicker:"soft as cotton candy",
+            deco:"radial-gradient(circle at 92% 8%,#fff 0 28px,transparent 29px),radial-gradient(circle at 86% 10%,#fff 0 20px,transparent 21px),radial-gradient(circle at 97% 14%,#fff 0 18px,transparent 19px)"},
+  growing: {bg:"linear-gradient(160deg,#e9e6ff,#d9e4fb 55%,#e3f4ec)", accent:"#8f84d8", title:"#4d4785", meta:"#837dae", kicker:"grow at your own pace",
+            deco:"radial-gradient(circle at 90% 10%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 80% 18%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 95% 22%,rgba(255,255,255,.9) 0 2px,transparent 3px)"},
+  seasons: {bg:"linear-gradient(180deg,#bfe0fb,#e4f2fd 45%,#fff6e6)", accent:"#5fa3e0", title:"#2f5f8f", meta:"#6b8fb3", kicker:"spring, summer, autumn, snow",
+            deco:"radial-gradient(ellipse 60px 26px at 88% 10%,#fff 98%,transparent),radial-gradient(ellipse 40px 22px at 80% 13%,#fff 98%,transparent)"},
+  stars:   {bg:"linear-gradient(170deg,#2c3166,#4b4f8f 55%,#7a6fb0)", accent:"#ffd76e", title:"#fff6d8", meta:"#c9c6ef", kicker:"we are all stars",
+            deco:"radial-gradient(circle at 10% 20%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 30% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 14%,#ffe9a8 0 2px,transparent 3px),radial-gradient(circle at 90% 6%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 55% 4%,#fff 0 1px,transparent 2px)"},
+  maruko:  {bg:"linear-gradient(160deg,#fff3d6,#ffe2cf 60%,#ffd9dc)", accent:"#f19a6b", title:"#8a4b2d", meta:"#b08670", kicker:"after-school days",
+            deco:"radial-gradient(circle at 93% 10%,#fff1b0 0 26px,transparent 27px)"},
+};
 
 const KEY = "nyota-tracker-v1";
-let state = load();
-let filter = "all", query = "";
-
+const VALID = new Set(SERIES.flatMap(s=>s.items.map(i=>i.id)));
+let state = load(), filter="all", query="";
 function load(){
-  try{ return Object.assign({owned:{},wish:{},notes:{},custom:[]}, JSON.parse(localStorage.getItem(KEY)||"{}")); }
-  catch(e){ return {owned:{},wish:{},notes:{},custom:[]}; }
+  let d; try{ d = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ d={}; }
+  return {owned:d.owned||{}, wish:d.wish||{}, notes:d.notes||{}};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-
-function allSeries(){
-  const s = SERIES.map(x=>({...x, items: build(x)}));
-  if(state.custom.length){
-    s.push({id:"custom",name:"My Additions",type:"Added by you",date:"",emoji:"🪄",hue:["#f1eafd","#fde8ef"],
-      items: state.custom.map((c,i)=>({id:c.id,name:c.name,sub:c.series||"Custom",icon:c.icon||"🌸",secret:false,custom:true,n:i+1}))});
-  }
-  return s;
-}
-function build(x){
-  const out = x.figs.map((n,i)=>({id:x.id+":"+slug(n),name:n,icon:x.icons[i]||x.emoji,secret:false,n:i+1}));
-  x.secret.forEach(([n,odds],j)=>out.push({id:x.id+":"+slug(n),name:n,icon:x.icons[x.figs.length+j]||"✨",secret:odds,n:"S"}));
-  return out;
-}
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
-function fmtDate(d){
-  if(!d) return "";
-  const [y,m,dd]=d.split("-"); const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];
-  return dd? `${mo} ${+dd}, ${y}` : `${mo} ${y}`;
-}
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const pic = (f,w) => IMG + f + "?width=" + w;
+function fmt(d){ const [y,m,dd]=d.split("-"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+(dd?" "+(+dd)+",":"")+" "+y; }
 
-/* ---------- Render ---------- */
+const PAW = `<svg class="stamp" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f6b8c6" stroke="#fff" stroke-width="2"/><g fill="#fff"><ellipse cx="20" cy="24" rx="7" ry="5.6"/><circle cx="12.5" cy="16.5" r="2.8"/><circle cx="17.5" cy="12.5" r="2.8"/><circle cx="23" cy="12.5" r="2.8"/><circle cx="28" cy="16.5" r="2.8"/></g></svg>`;
+
 function render(){
-  const list = document.getElementById("list"), jump = document.getElementById("jump");
-  const ser = allSeries();
-  let html="", jhtml="", total=0, owned=0, sets=0, secrets=0, shown=0;
-
-  ser.forEach(s=>{
-    const items = s.items;
-    const have = items.filter(i=>state.owned[i.id]).length;
-    const regular = items.filter(i=>!i.secret);
-    const regHave = regular.filter(i=>state.owned[i.id]).length;
-    const complete = regular.length>0 && regHave===regular.length;
-    total+=items.length; owned+=have; if(complete && s.id!=="specials" && s.id!=="custom") sets++;
-    secrets += items.filter(i=>i.secret && state.owned[i.id]).length;
-
-    const vis = items.filter(i=>{
-      const q = !query || (i.name+" "+s.name).toLowerCase().includes(query);
-      const f = filter==="all" || (filter==="owned"&&state.owned[i.id]) || (filter==="missing"&&!state.owned[i.id]) || (filter==="wish"&&state.wish[i.id]);
-      return q && f;
-    });
-    jhtml += `<a href="#s-${s.id}" class="${complete?"done":""}">${s.emoji} ${esc(s.name.replace("Nyota × ",""))}<small>${have}/${items.length}</small></a>`;
-    if(!vis.length) return;
-    shown+=vis.length;
-    const pct = Math.round(have/items.length*100);
-    html += `<section class="series" id="s-${s.id}">
+  let html="", jh="", tot=0, own=0, sets=0, sec=0, shown=0;
+  for(const s of SERIES){
+    const t=THEMES[s.id], items=s.items;
+    const have=items.filter(i=>state.owned[i.id]).length;
+    const reg=items.filter(i=>!i.secret), full=reg.every(i=>state.owned[i.id]);
+    tot+=items.length; own+=have; if(full) sets++;
+    sec+=items.filter(i=>i.secret&&state.owned[i.id]).length;
+    jh+=`<a href="#s-${s.id}" class="${full?"done":""}">${s.icon} ${esc(s.short)}<small>${have}/${items.length}</small></a>`;
+    const vis=items.filter(i=>(!query||(i.name+" "+s.name).toLowerCase().includes(query)) &&
+      (filter==="all"||(filter==="owned"&&state.owned[i.id])||(filter==="missing"&&!state.owned[i.id])||(filter==="wish"&&state.wish[i.id])));
+    if(!vis.length) continue; shown+=vis.length;
+    html+=`<section class="series" id="s-${s.id}" style="--bg:${t.bg};--accent:${t.accent};--title:${t.title};--meta:${t.meta};--deco:${t.deco}">
       <div class="shead"><div>
-        <h2>${s.emoji} ${esc(s.name)} ${complete?'<span class="complete-badge">set complete!</span>':""}</h2>
-        <div class="meta">${esc(s.type)}${s.date?" · "+fmtDate(s.date):""} · ${regular.length} figures${items.length>regular.length?" + secret":""}</div>
-      </div>
-      <div class="sprog"><div class="bar"><i style="width:${pct}%"></i></div>${have}/${items.length}</div></div>
-      <div class="grid">${vis.map(i=>card(i,s)).join("")}</div></section>`;
-  });
-
-  list.innerHTML = shown ? html : `<div class="empty"><div style="font-size:2.5rem">🐱💭</div>${
-    filter==="wish"?"No wishes yet — tap the 💗 on any figure.":filter==="owned"?"Nothing here yet — tap a figure to add it!":"No figures match."}</div>`;
-  jump.innerHTML = jhtml;
-
-  const p = total? owned/total : 0;
-  document.getElementById("pct").textContent = Math.round(p*100)+"%";
-  document.getElementById("ringFg").style.strokeDashoffset = 289*(1-p);
-  document.getElementById("sOwned").textContent = owned;
-  document.getElementById("sTotal").textContent = total;
-  document.getElementById("sSets").textContent = sets;
-  document.getElementById("sSecrets").textContent = secrets;
+        <div class="kicker">${t.kicker}</div>
+        <h2>${esc(s.name)}${full?'<span class="full">✦ full set</span>':""}</h2>
+        <div class="meta">${fmt(s.date)} · ${reg.length} figures + 1 secret</div>
+      </div><div class="prog"><div class="bar"><i style="width:${have/items.length*100}%"></i></div>${have}/${items.length}</div></div>
+      <div class="grid">${vis.map(card).join("")}</div></section>`;
+  }
+  $("#list").innerHTML = shown? html : `<div class="empty">☁️🐱<br>${filter==="wish"?"no wishes yet — tap a 🤍":filter==="owned"?"your shelf is waiting for its first Nyota":"no figures float by with that name"}</div>`;
+  $("#jump").innerHTML=jh;
+  const p=tot?own/tot:0;
+  $("#pct").textContent=Math.round(p*100)+"%"; $("#ringFg").style.strokeDashoffset=314.2*(1-p);
+  $("#sOwned").textContent=own; $("#sTotal").textContent=tot; $("#sSets").textContent=sets; $("#sSec").textContent=sec;
 }
-
-function card(i,s){
-  const o = state.owned[i.id]||0, w = state.wish[i.id];
-  return `<div class="card ${o?"owned":""}" data-id="${esc(i.id)}" role="button" tabindex="0" aria-pressed="${!!o}" aria-label="${esc(i.name)}">
-    ${i.custom?`<button class="custom-x" data-del="${esc(i.id)}" title="Remove">✕</button>`:""}
-    <div class="art" style="background:linear-gradient(145deg,${s.hue[0]},${s.hue[1]})">
-      <span class="num">${i.secret?"✦":"#"+i.n}</span>
-      <span class="emo">${i.icon}</span>
-      ${i.secret?`<span class="secret">secret ${esc(i.secret)}</span>`:""}
-      ${o>1?`<span class="dupe">×${o}</span>`:""}
-    </div>
-    <span class="check">${o?"✓":""}</span>
-    <div class="name">${esc(i.name)}</div>
-    <div class="sub">${state.notes[i.id]?"📝 "+esc(state.notes[i.id]).slice(0,28):(i.sub?esc(i.sub):"&nbsp;")}</div>
-    <button class="heart ${w?"on":""}" data-wish="${esc(i.id)}" title="Wishlist">${w?"💗":"🤍"}</button>
+function card(i){
+  const o=state.owned[i.id]||0, w=state.wish[i.id], n=state.notes[i.id];
+  return `<div class="card ${o?"owned":""} ${i.secret?"secret":""}" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${!!o}" aria-label="${esc(i.name)}">
+    <div class="ph"><img src="${pic(i.img,400)}" alt="${esc(i.name)}" loading="lazy">
+      <span class="no">${i.secret?"✦":"#"+i.no}</span>${PAW}
+      ${i.secret?`<span class="sbadge">secret ${i.secret}</span>`:""}${o>1?`<span class="dupe">×${o}</span>`:""}</div>
+    <div class="nm">${esc(i.name)}</div>
+    <div class="note">${n?esc(n):"&nbsp;"}</div>
+    <button class="heart ${w?"on":""}" data-w="${i.id}" aria-label="wishlist">${w?"💗":"🤍"}</button>
   </div>`;
 }
+function find(id){ for(const s of SERIES) for(const i of s.items) if(i.id===id) return [i,s]; }
 
-/* ---------- Interactions ---------- */
-const findItem = id => { for(const s of allSeries()) for(const i of s.items) if(i.id===id) return [i,s]; return []; };
-
-document.getElementById("list").addEventListener("click", e=>{
-  const wishB = e.target.closest("[data-wish]");
-  if(wishB){ e.stopPropagation(); const id=wishB.dataset.wish; state.wish[id]? delete state.wish[id] : state.wish[id]=1; save(); render(); return; }
-  const del = e.target.closest("[data-del]");
-  if(del){ e.stopPropagation(); state.custom = state.custom.filter(c=>c.id!==del.dataset.del); delete state.owned[del.dataset.del]; save(); render(); toast("Removed"); return; }
-  const c = e.target.closest(".card"); if(!c) return;
-  toggle(c.dataset.id);
+$("#list").addEventListener("click",e=>{
+  const h=e.target.closest("[data-w]");
+  if(h){ const id=h.dataset.w; state.wish[id]?delete state.wish[id]:state.wish[id]=1; save(); render(); return; }
+  const c=e.target.closest(".card"); if(c) tap(c.dataset.id);
 });
-document.getElementById("list").addEventListener("keydown", e=>{
-  if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("card")){ e.preventDefault(); toggle(e.target.dataset.id); }
-});
+$("#list").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();tap(e.target.dataset.id)} });
 
-function toggle(id){
-  const [item, s] = findItem(id);
-  if(!state.owned[id]){
-    state.owned[id]=1; delete state.wish[id]; save(); render();
-    const reg = s.items.filter(i=>!i.secret);
-    if(item.secret){ toast("✨ A secret! Lucky you ✨"); confetti(["✨","🌟","💫"]); }
-    else if(reg.length>1 && reg.every(i=>state.owned[i.id]) && s.id!=="custom"){ toast(`🎉 ${s.name} set complete!`); confetti(["🎉","☁️","💗","🐱","⭐"]); }
-    else toast(`${item.icon} ${item.name} added`);
-  } else openDetail(id);
+function tap(id){
+  const [i,s]=find(id);
+  if(state.owned[id]) return detail(id);
+  state.owned[id]=1; delete state.wish[id]; save(); render();
+  if(i.secret){ toast(`✦ ${i.name} — a secret! ✦`); fx(["✦","⭐","☁️","💫"]); }
+  else if(s.items.filter(x=>!x.secret).every(x=>state.owned[x.id])){ toast(`full set of ${s.short}! 🎉`); fx(["☁️","💗","⭐","🐾"]); }
+  else toast(`${i.name} came home ☁️`);
+}
+function detail(id){
+  const [i,s]=find(id); let n=state.owned[id]||0;
+  openSheet(`<img class="big" src="${pic(i.img,800)}" alt="${esc(i.name)}">
+    <h3>${esc(i.name)}${i.secret?" ✦":""}</h3><div class="from">${esc(s.name)}${i.secret?" · secret "+i.secret:" · #"+i.no}</div>
+    <div class="row"><button class="step" id="m">−</button><b id="c">${n}</b><button class="step" id="p">＋</button><span class="hint" id="hint"></span></div>
+    <label for="nt">Little note</label><input id="nt" maxlength="60" placeholder="pulled on a rainy day, trade bait…" value="${esc(state.notes[id]||"")}">
+    <div class="btns"><button class="btn" id="x">Close</button><button class="btn pri" id="ok">Save</button></div>`);
+  const u=()=>{$("#c").textContent=n;$("#hint").textContent=n===0?"takes her off your shelf":n>1?`${n-1} extra to trade`:"on your shelf ☁️"}; u();
+  $("#m").onclick=()=>{n=Math.max(0,n-1);u()}; $("#p").onclick=()=>{n=Math.min(99,n+1);u()};
+  $("#x").onclick=closeSheet;
+  $("#ok").onclick=()=>{ n?state.owned[id]=n:delete state.owned[id]; const v=$("#nt").value.trim(); v?state.notes[id]=v:delete state.notes[id]; save(); closeSheet(); render(); };
 }
 
-function openDetail(id){
-  const [item] = findItem(id); let n = state.owned[id]||0;
-  sheet(`<h3>${item.icon} ${esc(item.name)}</h3><p>How many do you have?</p>
-    <div class="stepper"><button id="m">−</button><b id="cnt">${n}</b><button id="p">＋</button><span style="color:var(--soft);font-size:.85rem" id="hint"></span></div>
-    <label for="note">Notes</label><input id="note" maxlength="80" placeholder="e.g. pulled at the mall, trade bait…" value="${esc(state.notes[id]||"")}">
-    <div class="btns"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="ok">Save</button></div>`);
-  const upd=()=>{document.getElementById("cnt").textContent=n;document.getElementById("hint").textContent=n===0?"removes it":n>1?`${n-1} extra to trade`:""};
-  upd();
-  $("#m").onclick=()=>{n=Math.max(0,n-1);upd()};
-  $("#p").onclick=()=>{n=Math.min(99,n+1);upd()};
-  $("#cancel").onclick=closeSheet;
-  $("#ok").onclick=()=>{
-    if(n) state.owned[id]=n; else delete state.owned[id];
-    const v=$("#note").value.trim(); v? state.notes[id]=v : delete state.notes[id];
-    save(); closeSheet(); render();
-  };
-}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));filter=b.dataset.f;render()});
+$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
 
-document.getElementById("addBtn").onclick=()=>{
-  sheet(`<h3>Add a figure 🪄</h3><p>Missing a new release, Pop Bean or exclusive? Add it here.</p>
-    <label for="cn">Name</label><input id="cn" maxlength="60" placeholder="e.g. Lucky Cat Pop Bean">
-    <label for="cs">Series / note</label><input id="cs" maxlength="50" placeholder="e.g. Pop Bean collab">
-    <label for="ci">Emoji</label><input id="ci" maxlength="4" placeholder="🌸">
-    <div class="btns"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="ok">Add</button></div>`);
-  setTimeout(()=>$("#cn").focus(),50);
-  $("#cancel").onclick=closeSheet;
-  $("#ok").onclick=()=>{
-    const name=$("#cn").value.trim(); if(!name){$("#cn").focus();return}
-    state.custom.push({id:"custom:"+Date.now().toString(36),name,series:$("#cs").value.trim(),icon:$("#ci").value.trim()||"🌸"});
-    save(); closeSheet(); render(); toast("Added to My Additions");
-  };
-};
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`nyota-shelf-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("backup saved 💾")};
+$("#imp").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state={owned:d.owned,wish:d.wish||{},notes:d.notes||{}};save();render();toast("shelf restored ☁️")}).catch(()=>toast("hmm, that file didn't work"));e.target.value=""};
+$("#rst").onclick=()=>{openSheet(`<h3>Start over?</h3><p class="from">This clears every figure, wish and note in this browser. Back up first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep my shelf</button><button class="btn pri" id="ok">Clear it</button></div>`);$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state={owned:{},wish:{},notes:{}};save();closeSheet();render();toast("a fresh sky ☁️")}};
 
-document.getElementById("filters").addEventListener("click",e=>{
-  const b=e.target.closest(".chip"); if(!b) return;
-  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));
-  filter=b.dataset.f; render();
-});
-document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
-
-/* backup */
-document.getElementById("exportBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`nyota-collection-${new Date().toISOString().slice(0,10)}.json`; a.click();
-  toast("Backup downloaded 💾");
-};
-document.getElementById("importBtn").onclick=()=>document.getElementById("fileIn").click();
-document.getElementById("fileIn").onchange=e=>{
-  const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{ const d=JSON.parse(t); if(!d.owned) throw 0; state=Object.assign({owned:{},wish:{},notes:{},custom:[]},d); save(); render(); toast("Collection restored ☁️"); })
-   .catch(()=>toast("That file didn't look right"));
-  e.target.value="";
-};
-document.getElementById("resetBtn").onclick=()=>{
-  sheet(`<h3>Start over?</h3><p>This clears every figure, wish and note saved in this browser. Back up first if you might want it later.</p>
-    <div class="btns"><button class="btn" id="cancel">Keep it</button><button class="btn primary" id="ok">Clear all</button></div>`);
-  $("#cancel").onclick=closeSheet;
-  $("#ok").onclick=()=>{state={owned:{},wish:{},notes:{},custom:[]};save();closeSheet();render();toast("Fresh start ☁️")};
-};
-
-/* helpers */
-function $(s){return document.querySelector(s)}
-function sheet(h){$("#sheet").innerHTML=h;$("#sheetBg").classList.add("show")}
-function closeSheet(){$("#sheetBg").classList.remove("show")}
-$("#sheetBg").addEventListener("click",e=>{if(e.target.id==="sheetBg")closeSheet()});
+function openSheet(h){$("#sheet").innerHTML=h;$("#sbg").classList.add("show")}
+function closeSheet(){$("#sbg").classList.remove("show")}
+$("#sbg").onclick=e=>{if(e.target.id==="sbg")closeSheet()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-let tt; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
-function confetti(set){for(let k=0;k<26;k++){const d=document.createElement("div");d.className="confetti";d.textContent=set[k%set.length];
-  d.style.left=Math.random()*100+"vw";d.style.animationDelay=Math.random()*.6+"s";d.style.fontSize=(14+Math.random()*16)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1900)}
+function fx(set){for(let k=0;k<28;k++){const d=document.createElement("div");d.className="fx";d.textContent=set[k%set.length];d.style.left=Math.random()*100+"vw";d.style.fontSize=(14+Math.random()*18)+"px";d.style.animationDelay=Math.random()*.7+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2900)}}
 
-/* clouds */
-(function(){const sky=$("#sky");for(let k=0;k<5;k++){const c=document.createElement("div");c.className="cloud";
-  const w=80+Math.random()*90;c.innerHTML=`<svg width="${w}" viewBox="0 0 120 60"><path d="M30 50h62a20 20 0 0 0 0-40 26 26 0 0 0-48-4A22 22 0 0 0 30 50z" fill="#fff"/></svg>`;
-  c.style.top=(5+Math.random()*80)+"vh";c.style.animationDuration=(60+Math.random()*60)+"s";c.style.animationDelay=(-Math.random()*100)+"s";sky.appendChild(c)}})();
-
+(function sky(){
+  const sky=$("#sky"), path="M30 52h70a22 22 0 0 0 2-44 28 28 0 0 0-52-2A24 24 0 0 0 30 52z";
+  for(let k=0;k<6;k++){const c=document.createElement("div");c.className="cl";const w=90+Math.random()*120;
+    c.innerHTML=`<svg width="${w}" viewBox="0 0 130 56"><path d="${path}" fill="#fff"/></svg>`;
+    c.style.top=(2+Math.random()*70)+"vh";c.style.animationDuration=(70+Math.random()*70)+"s";c.style.animationDelay=(-Math.random()*140)+"s";sky.appendChild(c)}
+  for(let k=0;k<14;k++){const t=document.createElement("div");t.className="tw";t.textContent="✦";t.style.left=Math.random()*100+"vw";t.style.top=Math.random()*40+"vh";t.style.animationDelay=Math.random()*3+"s";sky.appendChild(t)}
+})();
 render();
 </script>
 </body>
