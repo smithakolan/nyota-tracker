@@ -3,202 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nyota's Little World ☁️</title>
-<meta name="theme-color" content="#cfe5fa">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<title>Smitha's Nyota Bar</title>
+<meta name="theme-color" content="#1e3a2f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231e3a2f'/><text x='50' y='70' font-family='Georgia' font-style='italic' font-size='62' fill='%23c9a46a' text-anchor='middle'>N</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#4a4560; --soft:#8c87a3; --cream:#fffaf3; --cloud:#ffffff;
-  --sky1:#bfdcf7; --sky2:#e3f0fc; --peach:#fde7dc; --blush:#f6b8c6; --gold:#f2c45a;
-  --line:rgba(74,69,96,.08);
+  --green:#1e3a2f; --green2:#28493c; --green3:#3c6352; --paper:#f4ede0; --paper2:#ebe2d1; --card:#fbf7ef;
+  --ink:#2b2620; --mute:#7c7263; --brass:#b8925a; --brass2:#d4b483; --wood:#7a4f33; --rose:#b5645a;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;
-  background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 420px,var(--cream) 900px,var(--peach) 100%) fixed}
-.hand{font-family:Gaegu,cursive}
-.fred,h1,h2,h3{font-family:Fredoka,Nunito,sans-serif}
+body{font-variant-numeric:lining-nums;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.serif{font-family:var(--serif)}
+a{color:inherit}
 
-/* ---------- sky ---------- */
-.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.cl{position:absolute;animation:drift linear infinite;opacity:.9;filter:drop-shadow(0 6px 10px rgba(120,160,210,.18))}
-@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
-.tw{position:absolute;color:#fff;animation:tw 3s ease-in-out infinite;font-size:12px}
-@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
-main,header{position:relative;z-index:1}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 80px}
+/* ---------- masthead ---------- */
+.mast{background:var(--green);color:var(--paper);position:relative;overflow:hidden;padding:46px 20px 0;text-align:center}
+.mast::before{content:"";position:absolute;inset:0;opacity:.13;
+  background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.5) 46px 48px)}
+.mast>*{position:relative}
+.est{font:500 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--brass2)}
+.mast h1{font:500 clamp(2.7rem,9vw,5.2rem)/.95 var(--serif);margin:14px 0 6px;letter-spacing:-.01em}
+.mast h1 em{font-style:italic;color:var(--brass2)}
+.mast .tag{font:italic 1.25rem var(--serif);color:#cfdccf;margin:0}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--brass);margin:18px auto 0;max-width:360px}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:currentColor;opacity:.6}
+/* arched windows */
+.windows{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);margin-top:30px}
+.win{width:clamp(56px,13vw,110px);aspect-ratio:1/1.55;border:2px solid var(--brass);border-bottom:0;border-radius:999px 999px 0 0;position:relative;
+  background:linear-gradient(180deg,rgba(212,180,131,.28),rgba(212,180,131,.05))}
+.win::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--brass);opacity:.7}
+.win::after{content:"";position:absolute;left:0;right:0;top:48%;height:2px;background:var(--brass);opacity:.7}
+.win:nth-child(2){background:linear-gradient(180deg,rgba(181,100,90,.35),rgba(212,180,131,.06))}
+.win:nth-child(4){background:linear-gradient(180deg,rgba(124,170,140,.35),rgba(212,180,131,.06))}
 
-/* ---------- header ---------- */
-header{text-align:center;padding:34px 16px 6px}
-.hero{position:relative;display:inline-block;padding:26px 46px 20px}
-.hero .bigcloud{position:absolute;inset:0;z-index:-1}
-.hero h1{margin:0;font-size:clamp(2.1rem,7vw,3.4rem);font-weight:700;color:#5b6fb0;letter-spacing:.5px;line-height:1.05}
-.hero h1 span{color:#e58aa6}
-.hero .sub{font-size:1.35rem;color:var(--soft);margin-top:2px}
-.cat-peek{position:absolute;right:6px;top:-22px;width:58px;animation:bob 3.5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
-.meaning{display:inline-block;margin-top:8px;font-size:1.15rem;color:#6a7fb8;background:rgba(255,255,255,.55);padding:2px 14px;border-radius:99px}
+/* ---------- ledger ---------- */
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 70px}
+.ledger{background:var(--card);border:1px solid var(--paper2);margin:-1px auto 0;max-width:860px;position:relative;z-index:2;
+  display:grid;grid-template-columns:1.2fr repeat(3,1fr);box-shadow:0 30px 40px -38px rgba(30,58,47,.7)}
+.ledger>div{padding:20px 18px;border-left:1px solid var(--paper2)}
+.ledger>div:first-child{border-left:0}
+.ledger small{display:block;font:500 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ledger b{display:block;font:500 2.3rem/1.1 var(--serif);margin-top:4px}
+.ledger b i{font-size:1.2rem;color:var(--mute);font-style:normal}
+.meter{height:4px;background:var(--paper2);margin-top:10px}
+.meter i{display:block;height:100%;background:var(--green3);transition:width .6s}
 
-/* ---------- summary ---------- */
-.summary{margin:20px auto 0;max-width:760px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
-  border-radius:40px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
-  box-shadow:0 18px 40px -26px rgba(80,110,170,.6)}
-.ring{width:120px;height:120px;position:relative}
-.ring svg{transform:rotate(-90deg)}
-.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring b{font:700 1.8rem/1 Fredoka;color:#5b6fb0}
-.ring span{font:1.05rem Gaegu;color:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{border-radius:22px;padding:10px 8px;text-align:center;background:#eef5fd}
-.stat:nth-child(2){background:#fdeef2}.stat:nth-child(3){background:#f1edfb}.stat:nth-child(4){background:#fff5dc}
-.stat b{display:block;font:600 1.5rem Fredoka}
-.stat span{font:1.02rem Gaegu;color:var(--soft)}
+/* ---------- controls ---------- */
+.controls{position:sticky;top:0;z-index:5;background:rgba(244,237,224,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--paper2);margin:26px -18px 0;padding:12px 18px}
+.crow{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:6px 2px}
+.search input{border:0;outline:0;background:transparent;font:italic 1.15rem var(--serif);color:var(--ink);width:100%}
+.search input::placeholder{color:var(--mute)}
+.tabs{display:flex;border:1px solid var(--ink)}
+.tab{border:0;background:transparent;font:500 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;cursor:pointer;color:var(--ink)}
+.tab+.tab{border-left:1px solid var(--ink)}
+.tab.on{background:var(--green);color:var(--paper)}
+.toc{max-width:1140px;margin:10px auto 0;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:.82rem}
+.toc::-webkit-scrollbar{display:none}
+.toc a{text-decoration:none;white-space:nowrap;color:var(--mute)}
+.toc a b{font:italic 600 1rem var(--serif);color:var(--ink);margin-right:4px}
+.toc a.done b{color:var(--brass)}
 
-/* ---------- toolbar ---------- */
-.toolbar{position:sticky;top:0;z-index:6;margin:22px -16px 0;padding:10px 16px 8px;
-  background:linear-gradient(180deg,rgba(227,240,252,.95),rgba(227,240,252,.85));backdrop-filter:blur(10px)}
-.trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1120px;margin:0 auto}
-.search{flex:1 1 220px;display:flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:9px 16px;box-shadow:0 4px 14px -10px rgba(80,110,170,.6)}
-.search input{border:0;outline:0;font:inherit;color:inherit;background:transparent;width:100%}
-.chip{border:0;background:#fff;border-radius:99px;padding:9px 15px;font:600 .9rem Nunito;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px -10px rgba(80,110,170,.6);transition:.15s}
-.chip.on{background:#5b6fb0;color:#fff}
-.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1120px;margin:8px auto 0;padding-bottom:2px}
-.jump::-webkit-scrollbar{display:none}
-.jump a{flex:none;text-decoration:none;color:var(--ink);font:600 .82rem Nunito;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.7);white-space:nowrap}
-.jump a small{color:var(--soft);margin-left:4px}
-.jump a.done{background:#fff3cf}
+/* ---------- shelves ---------- */
+.shelf{margin-top:56px;scroll-margin-top:110px}
+.shead{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+.numeral{font:italic 500 3.6rem/.8 var(--serif);color:var(--brass)}
+.shead .k{font:500 .68rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.shead h2{font:500 clamp(1.6rem,4.5vw,2.3rem)/1.05 var(--serif);margin:4px 0 0}
+.shead h2 em{color:var(--green3)}
+.shead .r{text-align:right;font-size:.8rem;color:var(--mute);line-height:1.5}
+.shead .r b{font:500 1.5rem var(--serif);color:var(--ink)}
+.full{display:inline-block;font:500 .62rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--paper);background:var(--brass);padding:3px 8px;margin-left:8px;vertical-align:middle}
 
-/* ---------- series ---------- */
-.series{margin-top:34px;scroll-margin-top:120px;border-radius:34px;padding:22px 18px 20px;position:relative;overflow:hidden;
-  background:var(--bg);box-shadow:0 20px 40px -32px rgba(60,70,120,.55)}
-.series::before{content:"";position:absolute;inset:0;background:var(--deco);pointer-events:none;opacity:.9}
-.series>*{position:relative}
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 4px 16px}
-.shead .kicker{font:1.15rem Gaegu;color:var(--accent);opacity:.9}
-.shead h2{margin:0;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:600;color:var(--title)}
-.shead .meta{font-size:.84rem;color:var(--meta);margin-top:2px}
-.prog{display:flex;align-items:center;gap:10px;font:600 1rem Fredoka;color:var(--title)}
-.bar{width:150px;height:12px;border-radius:99px;background:rgba(255,255,255,.65);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s}
-.full{display:inline-block;margin-left:6px;font:700 .8rem Fredoka;background:#fff3cf;color:#a3741a;padding:3px 10px;border-radius:99px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:30px 18px}
+.item{cursor:pointer;position:relative;user-select:none;outline:none}
+.niche{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;position:relative;background:var(--paper2);
+  box-shadow:inset 0 0 0 1px rgba(43,38,32,.08);transition:transform .3s, box-shadow .3s}
+.niche img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s, opacity .5s, transform .6s}
+.item:hover .niche{transform:translateY(-4px);box-shadow:0 18px 26px -18px rgba(30,58,47,.7)}
+.item:hover .niche img{transform:scale(1.04)}
+.item:focus-visible .niche{outline:2px solid var(--green3);outline-offset:3px}
+.item:not(.owned) .niche img{filter:grayscale(1) sepia(.25) contrast(.85) brightness(1.05);opacity:.45}
+.item.owned .niche{box-shadow:0 0 0 2px var(--green),0 0 0 5px var(--paper),0 0 0 6px var(--brass)}
+.item.secret .niche::before{content:"";position:absolute;inset:6px;border-radius:999px 999px 2px 2px;border:1px solid var(--brass2);z-index:2;pointer-events:none}
+.plate{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;font:500 .6rem var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  background:var(--card);color:var(--ink);padding:4px 9px;white-space:nowrap;box-shadow:0 2px 8px -4px rgba(0,0,0,.4)}
+.item.owned .plate{background:var(--green);color:var(--paper)}
+.item.secret .plate{background:linear-gradient(90deg,#c9a46a,#e5cd98,#c9a46a);color:#3a2a10}
+.dupe{position:absolute;top:14%;right:10px;z-index:3;font:italic 600 1rem var(--serif);color:var(--paper);background:var(--rose);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cap{display:flex;gap:8px;align-items:baseline;margin-top:12px}
+.cap .no{font:italic 500 .95rem var(--serif);color:var(--brass);min-width:22px}
+.cap .nm{font:500 1.18rem/1.15 var(--serif);flex:1}
+.wish{border:0;background:none;cursor:pointer;padding:2px;color:var(--mute);opacity:.6;transition:.2s;line-height:0}
+.wish.on{color:var(--rose);opacity:1}
+.wish:hover{opacity:1}
+.note{font:italic .95rem var(--serif);color:var(--mute);margin:2px 0 0 30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.card{background:#fff;border-radius:26px;padding:8px 8px 12px;cursor:pointer;position:relative;user-select:none;
-  box-shadow:0 10px 22px -16px rgba(60,70,120,.6);transition:transform .18s, box-shadow .18s}
-.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 30px -18px rgba(60,70,120,.6)}
-.card:active{transform:scale(.97)}
-.ph{aspect-ratio:1/1;border-radius:20px;overflow:hidden;position:relative;background:#f1f4fa}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s, transform .35s, opacity .35s}
-.card:not(.owned) .ph img{filter:grayscale(1) brightness(1.08) contrast(.8);opacity:.55}
-.card:not(.owned) .ph::after{content:"still daydreaming…";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:1.05rem Gaegu;color:#7a7590}
-.card.owned .ph img{transform:scale(1.02)}
-.no{position:absolute;top:8px;left:10px;font:700 .72rem Fredoka;color:#fff;background:rgba(74,69,96,.35);padding:2px 8px;border-radius:99px;z-index:2}
-.stamp{position:absolute;top:6px;right:6px;width:40px;height:40px;z-index:2;opacity:0;transform:scale(.4) rotate(-20deg);transition:.25s}
-.card.owned .stamp{opacity:1;transform:scale(1) rotate(-10deg);animation:stamp .4s}
-@keyframes stamp{0%{transform:scale(1.8) rotate(-30deg);opacity:0}70%{transform:scale(.9) rotate(-8deg)}}
-.dupe{position:absolute;bottom:8px;right:8px;font:700 .75rem Fredoka;color:#fff;background:#8b7fd1;padding:2px 9px;border-radius:99px;z-index:2}
-.nm{font:500 1rem/1.2 Fredoka;margin:10px 6px 0}
-.note{font:1rem Gaegu;color:var(--soft);margin:2px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.heart{position:absolute;bottom:10px;right:8px;border:0;background:none;cursor:pointer;font-size:1.05rem;padding:4px;opacity:.35;transition:.15s}
-.heart.on{opacity:1}.heart:hover{transform:scale(1.2)}
-.card.secret{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ffe48f,#f3b4c9,#b9c9ff,#ffe48f) border-box;border:3px solid transparent}
-.sbadge{position:absolute;left:8px;bottom:8px;z-index:2;font:700 .7rem Fredoka;color:#8a5a00;background:linear-gradient(90deg,#ffe08a,#ffc96b);padding:3px 9px;border-radius:99px}
-.card.secret:not(.owned) .ph::after{content:"a secret wish ✦"}
-
-.empty{text-align:center;padding:60px 0;font:1.4rem Gaegu;color:var(--soft)}
-footer{text-align:center;margin-top:46px;color:var(--soft);font-size:.82rem;line-height:1.7}
-footer .hand{font-size:1.25rem;color:#6a7fb8}
-footer button{border:0;background:none;color:#c26b8c;font:inherit;text-decoration:underline;cursor:pointer;padding:0 4px}
+.empty{text-align:center;padding:80px 0;font:italic 1.5rem var(--serif);color:var(--mute)}
+footer{margin-top:70px;background:var(--green);color:#cfdccf;text-align:center;padding:34px 20px calc(34px + env(safe-area-inset-bottom));font-size:.8rem;line-height:1.8}
+footer .sig{font:italic 1.5rem var(--serif);color:var(--brass2)}
+footer button{border:0;background:none;color:var(--paper);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 6px}
 
 /* ---------- sheet ---------- */
-.sbg{position:fixed;inset:0;background:rgba(60,64,100,.35);backdrop-filter:blur(3px);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sbg{position:fixed;inset:0;background:rgba(20,30,25,.55);backdrop-filter:blur(3px);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .sbg.show{display:flex}
-.sheet{background:var(--cream);width:100%;max-width:440px;border-radius:34px 34px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:up .25s;max-height:92vh;overflow:auto}
-@media(min-width:620px){.sbg{align-items:center}.sheet{border-radius:34px}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet .big{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:26px;display:block;background:#eef2f8}
-.sheet h3{margin:14px 0 0;font-size:1.4rem}
-.sheet .from{font:1.1rem Gaegu;color:var(--soft)}
-.row{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
-.step{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px -8px rgba(60,70,120,.6)}
-.row b{font:600 1.5rem Fredoka;min-width:26px;text-align:center}
-.row .hint{font:1.05rem Gaegu;color:var(--soft)}
-.sheet label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
-.sheet input{width:100%;font:inherit;color:inherit;border:0;border-radius:16px;padding:11px 14px;background:#fff;outline:2px solid transparent}
-.sheet input:focus{outline-color:#b9cdf2}
-.btns{display:flex;gap:10px;margin-top:16px}
-.btn{flex:1;border:0;border-radius:18px;padding:13px;font:600 1rem Fredoka;cursor:pointer;background:#eef2f8;color:var(--ink)}
-.btn.pri{background:#5b6fb0;color:#fff}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#fff;color:var(--ink);padding:10px 20px;border-radius:99px;font:1.2rem Gaegu;z-index:30;transition:.3s;box-shadow:0 10px 30px -12px rgba(60,70,120,.6);white-space:nowrap}
+.sheet{background:var(--card);width:100%;max-width:430px;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .25s;max-height:94vh;overflow:auto;border-top:4px solid var(--brass)}
+@media(min-width:640px){.sbg{align-items:center}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet .big{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:999px 999px 4px 4px;background:var(--paper2)}
+.sheet .k{font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+.sheet h3{font:500 2rem/1.05 var(--serif);margin:4px 0 0}
+.row{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:12px 0;border-top:1px solid var(--paper2);border-bottom:1px solid var(--paper2)}
+.step{width:36px;height:36px;border:1px solid var(--ink);background:transparent;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.row b{font:500 1.8rem var(--serif);min-width:28px;text-align:center}
+.row .hint{font:italic 1.05rem var(--serif);color:var(--mute)}
+.sheet label{display:block;font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.sheet input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:italic 1.15rem var(--serif);color:var(--ink);padding:6px 0;outline:0}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;border:1px solid var(--ink);background:transparent;padding:12px;font:500 .74rem var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--green);color:var(--paper);padding:11px 22px;font:italic 1.15rem var(--serif);z-index:30;transition:.35s;white-space:nowrap;border-bottom:2px solid var(--brass)}
 .toast.show{transform:translate(-50%,0)}
-.fx{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall 2s ease-in forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(400deg);opacity:.1}}
+.fx{position:fixed;top:-20px;z-index:40;pointer-events:none;color:var(--brass);animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(300deg);opacity:0}}
 
-@media(max-width:600px){
-  .summary{grid-template-columns:1fr;justify-items:center;border-radius:32px}
-  .stats{grid-template-columns:repeat(2,1fr);width:100%}
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .series{padding:18px 10px 14px;border-radius:28px}
-  .bar{width:100px}
-  .hero{padding:22px 28px 16px}
-  .search{flex-basis:100%;padding:8px 14px}
-  .chip{flex:1;padding:7px 6px;font-size:.82rem;white-space:nowrap}
-  .trow{gap:6px}
+@media(max-width:640px){
+  .ledger{grid-template-columns:1fr 1fr;margin:0 -18px}
+  .ledger>div:nth-child(3){border-left:0}
+  .ledger>div:nth-child(n+3){border-top:1px solid var(--paper2)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  .shead{grid-template-columns:auto 1fr;gap:12px}
+  .shead .r{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}
+  .numeral{font-size:2.8rem}
+  .tabs{width:100%}.tab{flex:1;padding:9px 4px;letter-spacing:.1em}
+  .cap .nm{font-size:1.08rem}
 }
 </style>
 </head>
 <body>
-<div class="sky" id="sky"></div>
-
-<header>
-  <div class="hero">
-    <svg class="bigcloud" viewBox="0 0 400 170" preserveAspectRatio="none"><path fill="#fff" fill-opacity=".85" d="M58 160C18 160 0 132 12 106 2 78 26 52 58 58 66 22 110 6 140 28 162 2 214 0 236 28 262 6 314 12 322 48 362 42 396 70 386 100 400 132 372 162 336 160Z"/></svg>
-    <svg class="cat-peek" viewBox="0 0 64 52"><path fill="#fff" stroke="#4a4560" stroke-width="2.5" stroke-linejoin="round" d="M8 50C6 34 8 22 12 14L10 2 22 10C28 8 36 8 42 10L54 2 52 14C56 22 58 34 56 50Z"/><circle cx="24" cy="28" r="2.6" fill="#4a4560"/><circle cx="40" cy="28" r="2.6" fill="#4a4560"/><path d="M29 34q3 3 6 0" fill="none" stroke="#4a4560" stroke-width="2" stroke-linecap="round"/><ellipse cx="18" cy="35" rx="4" ry="2.4" fill="#f6b8c6" opacity=".7"/><ellipse cx="46" cy="35" rx="4" ry="2.4" fill="#f6b8c6" opacity=".7"/></svg>
-    <h1>Nyota's <span>Little World</span></h1>
-    <div class="sub hand">my blind box shelf, one daydream at a time</div>
-  </div>
-  <div><span class="meaning hand">✦ nyota means “star” in Swahili ✦</span></div>
+<header class="mast">
+  <div class="est">Toronto &nbsp;·&nbsp; A private collection</div>
+  <h1>Smitha's <em>Nyota</em> Bar</h1>
+  <p class="tag">blind boxes, poured slowly</p>
+  <div class="rule">✦</div>
+  <div class="windows"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div>
 </header>
 
 <main class="wrap">
-  <section class="summary">
-    <div class="ring">
-      <svg width="120" height="120" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#edf1f9" stroke-width="13"/>
-        <circle id="ringFg" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="transition:stroke-dashoffset .7s"/>
-        <defs><linearGradient id="rg"><stop offset="0" stop-color="#9fc4f2"/><stop offset=".6" stop-color="#b9a7ec"/><stop offset="1" stop-color="#f6b8c6"/></linearGradient></defs>
-      </svg>
-      <div class="num"><b id="pct">0%</b><span>collected</span></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="sOwned">0</b><span>on my shelf</span></div>
-      <div class="stat"><b id="sTotal">0</b><span>released</span></div>
-      <div class="stat"><b id="sSets">0</b><span>full sets</span></div>
-      <div class="stat"><b id="sSec">0</b><span>secrets ✦</span></div>
-    </div>
+  <section class="ledger">
+    <div><small>The collection</small><b id="lOwn">0 <i>/ 0</i></b><div class="meter"><i id="lMeter" style="width:0"></i></div></div>
+    <div><small>Complete</small><b id="lPct">0%</b></div>
+    <div><small>Full shelves</small><b id="lSets">0</b></div>
+    <div><small>Secrets</small><b id="lSec">0</b></div>
   </section>
 
-  <div class="toolbar">
-    <div class="trow">
-      <label class="search">☁️<input id="q" type="search" placeholder="Find a figure…" autocomplete="off"></label>
-      <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="owned">Have</button>
-      <button class="chip" data-f="missing">Need</button>
-      <button class="chip" data-f="wish">💗 Wishes</button>
+  <div class="controls">
+    <div class="crow">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search the shelves…" autocomplete="off"></label>
+      <div class="tabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="owned">Owned</button><button class="tab" data-f="missing">Wanted</button><button class="tab" data-f="wish">Wishlist</button></div>
     </div>
-    <nav class="jump" id="jump"></nav>
+    <nav class="toc" id="toc"></nav>
   </div>
 
   <div id="list"></div>
-
-  <footer>
-    <div class="hand">tap a figure to bring her home · tap again for extras &amp; notes · 💗 to wish</div>
-    Your shelf saves in this browser. <button id="exp">Back up</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button><br>
-    Personal fan tracker · Nyota by Kaka for POP MART · photos via TOYSEZ
-  </footer>
 </main>
+
+<footer>
+  <div class="sig">— Smitha</div>
+  Tap a figure to shelve it · tap again for duplicates &amp; notes · ♥ to wishlist<br>
+  Saved in this browser · <button id="exp">Back up</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button><br>
+  <span style="opacity:.7">Personal fan collection · Nyota by Kaka for POP MART · photos via TOYSEZ</span>
+</footer>
 
 <div class="sbg" id="sbg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -206,125 +186,95 @@ footer button{border:0;background:none;color:#c26b8c;font:inherit;text-decoratio
 
 <script>
 const IMG = "https://cdn.shopify.com/s/files/1/0561/4606/7644/files/";
-const SERIES = [{"id": "fluffy", "name": "Nyota's Fluffy Life", "short": "Fluffy Life", "icon": "☁️", "date": "2024-02-15", "items": [{"id": "fluffy:home", "name": "Home", "img": "1_1_ab6bf6a8-65bf-4b9a-badf-261525aed5e7.jpg", "no": 1}, {"id": "fluffy:a-brief-escape", "name": "A Brief Escape", "img": "2_1_04714900-e69d-48d0-b343-63351a3cddd8.jpg", "no": 2}, {"id": "fluffy:see-love", "name": "See Love", "img": "3_2_cc6a4eb3-48cc-424b-b4f0-67a1f6492b4d.jpg", "no": 3}, {"id": "fluffy:unknown-road", "name": "Unknown Road", "img": "4_1_a7f32e98-60f2-4df5-a85c-e8d9d03eb414.jpg", "no": 4}, {"id": "fluffy:our-secret", "name": "Our Secret", "img": "5_1_faa7d957-4e0f-47b7-9034-8ed731ace47d.jpg", "no": 5}, {"id": "fluffy:warm-sunlight", "name": "Warm Sunlight", "img": "6_1_9d4ae001-ffad-42f2-90ed-881e8bc112ed.jpg", "no": 6}, {"id": "fluffy:daze", "name": "Daze", "img": "7_1_400fe5e4-fc3f-4a48-b81b-576c440ac94d.jpg", "no": 7}, {"id": "fluffy:little-mountain", "name": "Little Mountain", "img": "8_1_546e00dd-e40d-4532-a1fe-f6976e932169.jpg", "no": 8}, {"id": "fluffy:lost-star", "name": "Lost Star", "img": "9_2_f02630db-bee8-4a9e-bc78-16cca57d3ef4.jpg", "no": 9}, {"id": "fluffy:calling", "name": "Calling", "img": "10_1_37b65e16-6e50-44c3-a68a-a48f9aafad80.jpg", "no": 10}, {"id": "fluffy:brave-together", "name": "Brave Together", "img": "11_1_18023aaf-6a78-4d9d-9e4a-43baa10d4ebf.jpg", "no": 11}, {"id": "fluffy:kitten-hug", "name": "Kitten Hug", "img": "12_1_9cd3c733-9a98-4bef-b30c-1c99e64cd134.jpg", "no": 12}, {"id": "fluffy:cotton-candy-daydream", "name": "Cotton Candy Daydream", "img": "13_5_ee5db66e-7b4b-4c83-b905-b938e6d0bde5.jpg", "secret": "1/144", "no": 13}]}, {"id": "growing", "name": "Growing up by Your Way", "short": "Growing Up", "icon": "🌱", "date": "2024-12-05", "items": [{"id": "growing:road", "name": "Road", "img": "1_3_eddba40f-dbb2-4849-9f78-f31c37dd400c.jpg", "no": 1}, {"id": "growing:thinking", "name": "Thinking", "img": "2_3_1eb1c272-e166-463d-8107-091bb7f731f4.jpg", "no": 2}, {"id": "growing:feeling", "name": "Feeling", "img": "3_3_c77011e7-a5c3-4c38-b8af-bb56b01e0d1f.jpg", "no": 3}, {"id": "growing:friends", "name": "Friends", "img": "4_3_5edd2ddb-2eaa-4d93-b2ba-d9519809611f.jpg", "no": 4}, {"id": "growing:into-my-heart", "name": "Into My Heart", "img": "5_3_88f4d6e4-cf60-4cf2-97b4-a63eff98326b.jpg", "no": 5}, {"id": "growing:dream", "name": "Dream", "img": "6_3_e38f84b5-9f8e-4f1e-8d1d-d4f292233269.jpg", "no": 6}, {"id": "growing:hi", "name": "Hi", "img": "7_3_105c0990-b758-4e4b-88b5-08071db67fcd.jpg", "no": 7}, {"id": "growing:poem", "name": "Poem", "img": "8_3_fbdb92bf-4a1a-4235-b2be-c0721500cea6.jpg", "no": 8}, {"id": "growing:growing-up", "name": "Growing up", "img": "9_3_3bc6dd46-2690-48aa-8ee7-c8c53c74912c.jpg", "no": 9}, {"id": "growing:childhood", "name": "Childhood", "img": "10_3_ea886592-ec30-4c3c-a8e7-0188ce7a7b79.jpg", "no": 10}, {"id": "growing:time", "name": "Time", "img": "11_3_2684ec60-6006-4d0a-9b49-334291b26baf.jpg", "no": 11}, {"id": "growing:hidden-love", "name": "Hidden Love", "img": "12_1_4e17093e-ce8d-40a4-bd54-cf3490409374.jpg", "no": 12}, {"id": "growing:fly-to-your-own-mountain", "name": "Fly to Your Own Mountain", "img": "13_2_a32598a4-4804-46b2-910c-800c6a8e9aef.jpg", "secret": "1/144", "no": 13}]}, {"id": "seasons", "name": "I Am the Seasons", "short": "Seasons", "icon": "🍃", "date": "2025-07-24", "items": [{"id": "seasons:cloud-watcher", "name": "Cloud Watcher", "img": "1_1_a5212568-824e-486f-9367-bd70875d568c.jpg", "no": 1}, {"id": "seasons:life-of-leisure", "name": "Life of Leisure", "img": "2_1_33e74130-3d98-45df-9e71-05dc6deb3dda.jpg", "no": 2}, {"id": "seasons:snowfall-bliss", "name": "Snowfall Bliss", "img": "3_1_b98a3e55-4bd9-443a-b844-98c3bb59a115.jpg", "no": 3}, {"id": "seasons:forest-tapestry", "name": "Forest Tapestry", "img": "4_1_60f515db-39c9-4714-aa4e-1edadc1e6a4e.jpg", "no": 4}, {"id": "seasons:hidden-in-autumn", "name": "Hidden in Autumn", "img": "5_1_95544f04-b4c4-492e-bc25-d598456fe6c4.jpg", "no": 5}, {"id": "seasons:autumn-glow", "name": "Autumn Glow", "img": "6_1_70a9c01d-44c0-4bd2-89f4-ac867bb521d6.jpg", "no": 6}, {"id": "seasons:sun-seeker", "name": "Sun Seeker", "img": "7_1_c5ff911e-b4cf-455c-b9b3-ceac80dcbe4a.jpg", "no": 7}, {"id": "seasons:blue-skies-ahead", "name": "Blue Skies Ahead", "img": "8_1_8249622d-bdc8-4796-9fb0-8cd57a48af0a.jpg", "no": 8}, {"id": "seasons:summer-murmurs", "name": "Summer Murmurs", "img": "9_1_2115f5b0-5d46-48b6-97a3-15698e0a7b47.jpg", "no": 9}, {"id": "seasons:bamboo-after-rain", "name": "Bamboo After Rain", "img": "10_1_02504373-0659-4894-991e-ce731d841705.jpg", "no": 10}, {"id": "seasons:spring-wisteria", "name": "Spring Wisteria", "img": "11_1_cff9b8c0-488f-402a-99fc-bc5a28f79625.jpg", "no": 11}, {"id": "seasons:genesis", "name": "Genesis", "img": "12_1_e782e870-7175-416d-ae1f-b02b35764eb0.jpg", "no": 12}, {"id": "seasons:walking-into-spring", "name": "Walking into Spring", "img": "13_1f6f497f-1e26-4685-8b5e-650ef0f4ef2b.jpg", "secret": "1/144", "no": 13}]}, {"id": "stars", "name": "We are All Stars", "short": "All Stars", "icon": "⭐", "date": "2025-12-11", "items": [{"id": "stars:sanctuary-star", "name": "Sanctuary Star", "img": "1_1_139df57b-ab25-41a3-8e38-b57f99307deb.jpg", "no": 1}, {"id": "stars:reminiscence-star", "name": "Reminiscence Star", "img": "2_1_23201248-a5b9-416a-a1a4-58bdc2184b6d.jpg", "no": 2}, {"id": "stars:meteor-shower", "name": "Meteor Shower", "img": "3_1_8c44c0ee-9d84-4516-a0cf-40925bfeba40.jpg", "no": 3}, {"id": "stars:mirrorlight-star", "name": "Mirrorlight Star", "img": "4_1_4f29e354-1e30-4a0f-9863-0886d10d4dc2.jpg", "no": 4}, {"id": "stars:nightlight-star", "name": "Nightlight Star", "img": "5_1_104cf69d-d138-4c36-b40e-55b7bd4ff4f3.jpg", "no": 5}, {"id": "stars:wishing-star", "name": "Wishing Star", "img": "6_1_87a61349-01a4-45ff-b919-1095ba971805.jpg", "no": 6}, {"id": "stars:wayfinder-star", "name": "Wayfinder Star", "img": "7_1_f4627b24-2329-429e-b141-7f43a6ac61b8.jpg", "no": 7}, {"id": "stars:fable-star", "name": "Fable Star", "img": "8_1_6d2f887d-2355-490f-845d-d16a9aac96dc.jpg", "no": 8}, {"id": "stars:bounty-star", "name": "Bounty Star", "img": "9_1_e9b0adb9-4b89-4c56-be72-1405ea3ad4f4.jpg", "no": 9}, {"id": "stars:life-bearing-star", "name": "Life-bearing Star", "img": "10_1_9520129e-8fc7-4558-81c4-6badb190e544.jpg", "no": 10}, {"id": "stars:halo-star", "name": "Halo Star", "img": "11_1_2ed89104-b724-4d01-929a-694c6da922c0.jpg", "no": 11}, {"id": "stars:melody-star", "name": "Melody Star", "img": "12_1_04f17ab4-1cf5-4e1a-bf9e-3d2cce7cea5c.jpg", "no": 12}, {"id": "stars:dreamcatcher-star", "name": "Dreamcatcher Star", "img": "13_1_3a4ab53e-3b80-4bde-a186-31d843084a22.jpg", "secret": "1/144", "no": 13}]}, {"id": "maruko", "name": "Nyota × Chibi Maruko-chan", "short": "Maruko-chan", "icon": "🎒", "date": "2026-08", "items": [{"id": "maruko:i-m-rich", "name": "I'm Rich", "img": "2_2_2818d02b-e6a6-4e13-b673-1cd836296c32.jpg", "no": 1}, {"id": "maruko:my-name-is-maruko", "name": "My Name is Maruko", "img": "3_2_be507c76-c0c9-4a0c-8eb3-9b8c18582eb6.jpg", "no": 2}, {"id": "maruko:my-no-1-friend", "name": "My No.1 Friend", "img": "4_2_187d5f64-bfb0-4352-8e2b-95df18a08984.jpg", "no": 3}, {"id": "maruko:soo-lucky", "name": "Soo Lucky", "img": "5_2_4d71bce7-002e-4027-a0bb-d570a3468397.jpg", "no": 4}, {"id": "maruko:grow-taller", "name": "Grow Taller", "img": "6_2_cf7c0489-e021-4499-b02d-f423e685122f.jpg", "no": 5}, {"id": "maruko:rest-day", "name": "Rest Day", "img": "7_2_b7e38e73-2459-404b-900e-ad2053631cee.jpg", "no": 6}, {"id": "maruko:focus-on-sleep", "name": "Focus on Sleep", "img": "8_2_739cc5e9-545a-458f-950b-c175072eaa0d.jpg", "no": 7}, {"id": "maruko:eat-well", "name": "Eat Well", "img": "9_3_13662033-1226-4a6d-bdb4-0a3ecc56b618.jpg", "no": 8}, {"id": "maruko:that-s-my-sister", "name": "That's My Sister", "img": "10_2_a6d3fc32-87f9-4fa0-a75b-323a1d35d2c1.jpg", "no": 9}, {"id": "maruko:the-best-grandpa", "name": "The Best Grandpa", "img": "11_2_908f3555-bb94-4b9a-90f1-3236938c7718.jpg", "no": 10}, {"id": "maruko:daydreaming", "name": "Daydreaming", "img": "12_2_9a5fd436-fe8a-41e5-97b1-7d8ec15f369b.jpg", "no": 11}, {"id": "maruko:marathons-are-the-worst", "name": "Marathons Are the Worst", "img": "13_2_faafc415-b24e-4f11-82c8-fbedaee0083e.jpg", "no": 12}, {"id": "maruko:here-comes-the-wind", "name": "Here Comes the Wind", "img": "1_e0feb2cd-03fb-4c4a-b84c-dac2a497b683.jpg", "secret": "1/144", "no": 13}]}];
-
-const THEMES = {
-  fluffy:  {bg:"linear-gradient(160deg,#ffe9f0,#fbd9e6 60%,#f7e6ff)", accent:"#ef94b2", title:"#7a4a63", meta:"#a3809a", kicker:"soft as cotton candy",
-            deco:"radial-gradient(circle at 92% 8%,#fff 0 28px,transparent 29px),radial-gradient(circle at 86% 10%,#fff 0 20px,transparent 21px),radial-gradient(circle at 97% 14%,#fff 0 18px,transparent 19px)"},
-  growing: {bg:"linear-gradient(160deg,#e9e6ff,#d9e4fb 55%,#e3f4ec)", accent:"#8f84d8", title:"#4d4785", meta:"#837dae", kicker:"grow at your own pace",
-            deco:"radial-gradient(circle at 90% 10%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 80% 18%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 95% 22%,rgba(255,255,255,.9) 0 2px,transparent 3px)"},
-  seasons: {bg:"linear-gradient(180deg,#bfe0fb,#e4f2fd 45%,#fff6e6)", accent:"#5fa3e0", title:"#2f5f8f", meta:"#6b8fb3", kicker:"spring, summer, autumn, snow",
-            deco:"radial-gradient(ellipse 60px 26px at 88% 10%,#fff 98%,transparent),radial-gradient(ellipse 40px 22px at 80% 13%,#fff 98%,transparent)"},
-  stars:   {bg:"linear-gradient(170deg,#2c3166,#4b4f8f 55%,#7a6fb0)", accent:"#ffd76e", title:"#fff6d8", meta:"#c9c6ef", kicker:"we are all stars",
-            deco:"radial-gradient(circle at 10% 20%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 30% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 14%,#ffe9a8 0 2px,transparent 3px),radial-gradient(circle at 90% 6%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 55% 4%,#fff 0 1px,transparent 2px)"},
-  maruko:  {bg:"linear-gradient(160deg,#fff3d6,#ffe2cf 60%,#ffd9dc)", accent:"#f19a6b", title:"#8a4b2d", meta:"#b08670", kicker:"after-school days",
-            deco:"radial-gradient(circle at 93% 10%,#fff1b0 0 26px,transparent 27px)"},
-};
+const SERIES = [{"id": "fluffy", "name": "Nyota's Fluffy Life", "short": "Fluffy Life", "date": "2024-02-15", "items": [{"id": "fluffy:home", "name": "Home", "img": "1_1_ab6bf6a8-65bf-4b9a-badf-261525aed5e7.jpg", "no": 1}, {"id": "fluffy:a-brief-escape", "name": "A Brief Escape", "img": "2_1_04714900-e69d-48d0-b343-63351a3cddd8.jpg", "no": 2}, {"id": "fluffy:see-love", "name": "See Love", "img": "3_2_cc6a4eb3-48cc-424b-b4f0-67a1f6492b4d.jpg", "no": 3}, {"id": "fluffy:unknown-road", "name": "Unknown Road", "img": "4_1_a7f32e98-60f2-4df5-a85c-e8d9d03eb414.jpg", "no": 4}, {"id": "fluffy:our-secret", "name": "Our Secret", "img": "5_1_faa7d957-4e0f-47b7-9034-8ed731ace47d.jpg", "no": 5}, {"id": "fluffy:warm-sunlight", "name": "Warm Sunlight", "img": "6_1_9d4ae001-ffad-42f2-90ed-881e8bc112ed.jpg", "no": 6}, {"id": "fluffy:daze", "name": "Daze", "img": "7_1_400fe5e4-fc3f-4a48-b81b-576c440ac94d.jpg", "no": 7}, {"id": "fluffy:little-mountain", "name": "Little Mountain", "img": "8_1_546e00dd-e40d-4532-a1fe-f6976e932169.jpg", "no": 8}, {"id": "fluffy:lost-star", "name": "Lost Star", "img": "9_2_f02630db-bee8-4a9e-bc78-16cca57d3ef4.jpg", "no": 9}, {"id": "fluffy:calling", "name": "Calling", "img": "10_1_37b65e16-6e50-44c3-a68a-a48f9aafad80.jpg", "no": 10}, {"id": "fluffy:brave-together", "name": "Brave Together", "img": "11_1_18023aaf-6a78-4d9d-9e4a-43baa10d4ebf.jpg", "no": 11}, {"id": "fluffy:kitten-hug", "name": "Kitten Hug", "img": "12_1_9cd3c733-9a98-4bef-b30c-1c99e64cd134.jpg", "no": 12}, {"id": "fluffy:cotton-candy-daydream", "name": "Cotton Candy Daydream", "img": "13_5_ee5db66e-7b4b-4c83-b905-b938e6d0bde5.jpg", "secret": "1/144", "no": 13}], "title": "Nyota's <em>Fluffy Life</em>"}, {"id": "growing", "name": "Growing up by Your Way", "short": "Growing Up", "date": "2024-12-05", "items": [{"id": "growing:road", "name": "Road", "img": "1_3_eddba40f-dbb2-4849-9f78-f31c37dd400c.jpg", "no": 1}, {"id": "growing:thinking", "name": "Thinking", "img": "2_3_1eb1c272-e166-463d-8107-091bb7f731f4.jpg", "no": 2}, {"id": "growing:feeling", "name": "Feeling", "img": "3_3_c77011e7-a5c3-4c38-b8af-bb56b01e0d1f.jpg", "no": 3}, {"id": "growing:friends", "name": "Friends", "img": "4_3_5edd2ddb-2eaa-4d93-b2ba-d9519809611f.jpg", "no": 4}, {"id": "growing:into-my-heart", "name": "Into My Heart", "img": "5_3_88f4d6e4-cf60-4cf2-97b4-a63eff98326b.jpg", "no": 5}, {"id": "growing:dream", "name": "Dream", "img": "6_3_e38f84b5-9f8e-4f1e-8d1d-d4f292233269.jpg", "no": 6}, {"id": "growing:hi", "name": "Hi", "img": "7_3_105c0990-b758-4e4b-88b5-08071db67fcd.jpg", "no": 7}, {"id": "growing:poem", "name": "Poem", "img": "8_3_fbdb92bf-4a1a-4235-b2be-c0721500cea6.jpg", "no": 8}, {"id": "growing:growing-up", "name": "Growing up", "img": "9_3_3bc6dd46-2690-48aa-8ee7-c8c53c74912c.jpg", "no": 9}, {"id": "growing:childhood", "name": "Childhood", "img": "10_3_ea886592-ec30-4c3c-a8e7-0188ce7a7b79.jpg", "no": 10}, {"id": "growing:time", "name": "Time", "img": "11_3_2684ec60-6006-4d0a-9b49-334291b26baf.jpg", "no": 11}, {"id": "growing:hidden-love", "name": "Hidden Love", "img": "12_1_4e17093e-ce8d-40a4-bd54-cf3490409374.jpg", "no": 12}, {"id": "growing:fly-to-your-own-mountain", "name": "Fly to Your Own Mountain", "img": "13_2_a32598a4-4804-46b2-910c-800c6a8e9aef.jpg", "secret": "1/144", "no": 13}], "title": "Growing up <em>by Your Way</em>"}, {"id": "seasons", "name": "I Am the Seasons", "short": "Seasons", "date": "2025-07-24", "items": [{"id": "seasons:cloud-watcher", "name": "Cloud Watcher", "img": "1_1_a5212568-824e-486f-9367-bd70875d568c.jpg", "no": 1}, {"id": "seasons:life-of-leisure", "name": "Life of Leisure", "img": "2_1_33e74130-3d98-45df-9e71-05dc6deb3dda.jpg", "no": 2}, {"id": "seasons:snowfall-bliss", "name": "Snowfall Bliss", "img": "3_1_b98a3e55-4bd9-443a-b844-98c3bb59a115.jpg", "no": 3}, {"id": "seasons:forest-tapestry", "name": "Forest Tapestry", "img": "4_1_60f515db-39c9-4714-aa4e-1edadc1e6a4e.jpg", "no": 4}, {"id": "seasons:hidden-in-autumn", "name": "Hidden in Autumn", "img": "5_1_95544f04-b4c4-492e-bc25-d598456fe6c4.jpg", "no": 5}, {"id": "seasons:autumn-glow", "name": "Autumn Glow", "img": "6_1_70a9c01d-44c0-4bd2-89f4-ac867bb521d6.jpg", "no": 6}, {"id": "seasons:sun-seeker", "name": "Sun Seeker", "img": "7_1_c5ff911e-b4cf-455c-b9b3-ceac80dcbe4a.jpg", "no": 7}, {"id": "seasons:blue-skies-ahead", "name": "Blue Skies Ahead", "img": "8_1_8249622d-bdc8-4796-9fb0-8cd57a48af0a.jpg", "no": 8}, {"id": "seasons:summer-murmurs", "name": "Summer Murmurs", "img": "9_1_2115f5b0-5d46-48b6-97a3-15698e0a7b47.jpg", "no": 9}, {"id": "seasons:bamboo-after-rain", "name": "Bamboo After Rain", "img": "10_1_02504373-0659-4894-991e-ce731d841705.jpg", "no": 10}, {"id": "seasons:spring-wisteria", "name": "Spring Wisteria", "img": "11_1_cff9b8c0-488f-402a-99fc-bc5a28f79625.jpg", "no": 11}, {"id": "seasons:genesis", "name": "Genesis", "img": "12_1_e782e870-7175-416d-ae1f-b02b35764eb0.jpg", "no": 12}, {"id": "seasons:walking-into-spring", "name": "Walking into Spring", "img": "13_1f6f497f-1e26-4685-8b5e-650ef0f4ef2b.jpg", "secret": "1/144", "no": 13}], "title": "I Am <em>the Seasons</em>"}, {"id": "stars", "name": "We are All Stars", "short": "All Stars", "date": "2025-12-11", "items": [{"id": "stars:sanctuary-star", "name": "Sanctuary Star", "img": "1_1_139df57b-ab25-41a3-8e38-b57f99307deb.jpg", "no": 1}, {"id": "stars:reminiscence-star", "name": "Reminiscence Star", "img": "2_1_23201248-a5b9-416a-a1a4-58bdc2184b6d.jpg", "no": 2}, {"id": "stars:meteor-shower", "name": "Meteor Shower", "img": "3_1_8c44c0ee-9d84-4516-a0cf-40925bfeba40.jpg", "no": 3}, {"id": "stars:mirrorlight-star", "name": "Mirrorlight Star", "img": "4_1_4f29e354-1e30-4a0f-9863-0886d10d4dc2.jpg", "no": 4}, {"id": "stars:nightlight-star", "name": "Nightlight Star", "img": "5_1_104cf69d-d138-4c36-b40e-55b7bd4ff4f3.jpg", "no": 5}, {"id": "stars:wishing-star", "name": "Wishing Star", "img": "6_1_87a61349-01a4-45ff-b919-1095ba971805.jpg", "no": 6}, {"id": "stars:wayfinder-star", "name": "Wayfinder Star", "img": "7_1_f4627b24-2329-429e-b141-7f43a6ac61b8.jpg", "no": 7}, {"id": "stars:fable-star", "name": "Fable Star", "img": "8_1_6d2f887d-2355-490f-845d-d16a9aac96dc.jpg", "no": 8}, {"id": "stars:bounty-star", "name": "Bounty Star", "img": "9_1_e9b0adb9-4b89-4c56-be72-1405ea3ad4f4.jpg", "no": 9}, {"id": "stars:life-bearing-star", "name": "Life-bearing Star", "img": "10_1_9520129e-8fc7-4558-81c4-6badb190e544.jpg", "no": 10}, {"id": "stars:halo-star", "name": "Halo Star", "img": "11_1_2ed89104-b724-4d01-929a-694c6da922c0.jpg", "no": 11}, {"id": "stars:melody-star", "name": "Melody Star", "img": "12_1_04f17ab4-1cf5-4e1a-bf9e-3d2cce7cea5c.jpg", "no": 12}, {"id": "stars:dreamcatcher-star", "name": "Dreamcatcher Star", "img": "13_1_3a4ab53e-3b80-4bde-a186-31d843084a22.jpg", "secret": "1/144", "no": 13}], "title": "We are <em>All Stars</em>"}, {"id": "maruko", "name": "Nyota × Chibi Maruko-chan", "short": "Maruko-chan", "date": "2026-08", "items": [{"id": "maruko:i-m-rich", "name": "I'm Rich", "img": "2_2_2818d02b-e6a6-4e13-b673-1cd836296c32.jpg", "no": 1}, {"id": "maruko:my-name-is-maruko", "name": "My Name is Maruko", "img": "3_2_be507c76-c0c9-4a0c-8eb3-9b8c18582eb6.jpg", "no": 2}, {"id": "maruko:my-no-1-friend", "name": "My No.1 Friend", "img": "4_2_187d5f64-bfb0-4352-8e2b-95df18a08984.jpg", "no": 3}, {"id": "maruko:soo-lucky", "name": "Soo Lucky", "img": "5_2_4d71bce7-002e-4027-a0bb-d570a3468397.jpg", "no": 4}, {"id": "maruko:grow-taller", "name": "Grow Taller", "img": "6_2_cf7c0489-e021-4499-b02d-f423e685122f.jpg", "no": 5}, {"id": "maruko:rest-day", "name": "Rest Day", "img": "7_2_b7e38e73-2459-404b-900e-ad2053631cee.jpg", "no": 6}, {"id": "maruko:focus-on-sleep", "name": "Focus on Sleep", "img": "8_2_739cc5e9-545a-458f-950b-c175072eaa0d.jpg", "no": 7}, {"id": "maruko:eat-well", "name": "Eat Well", "img": "9_3_13662033-1226-4a6d-bdb4-0a3ecc56b618.jpg", "no": 8}, {"id": "maruko:that-s-my-sister", "name": "That's My Sister", "img": "10_2_a6d3fc32-87f9-4fa0-a75b-323a1d35d2c1.jpg", "no": 9}, {"id": "maruko:the-best-grandpa", "name": "The Best Grandpa", "img": "11_2_908f3555-bb94-4b9a-90f1-3236938c7718.jpg", "no": 10}, {"id": "maruko:daydreaming", "name": "Daydreaming", "img": "12_2_9a5fd436-fe8a-41e5-97b1-7d8ec15f369b.jpg", "no": 11}, {"id": "maruko:marathons-are-the-worst", "name": "Marathons Are the Worst", "img": "13_2_faafc415-b24e-4f11-82c8-fbedaee0083e.jpg", "no": 12}, {"id": "maruko:here-comes-the-wind", "name": "Here Comes the Wind", "img": "1_e0feb2cd-03fb-4c4a-b84c-dac2a497b683.jpg", "secret": "1/144", "no": 13}], "title": "Nyota × <em>Chibi Maruko-chan</em>"}];
+const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 
 const KEY = "nyota-tracker-v1";
-const VALID = new Set(SERIES.flatMap(s=>s.items.map(i=>i.id)));
 let state = load(), filter="all", query="";
-function load(){
-  let d; try{ d = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ d={}; }
-  return {owned:d.owned||{}, wish:d.wish||{}, notes:d.notes||{}};
-}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = s => document.querySelector(s);
-const pic = (f,w) => IMG + f + "?width=" + w;
-function fmt(d){ const [y,m,dd]=d.split("-"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+(dd?" "+(+dd)+",":"")+" "+y; }
-
-const PAW = `<svg class="stamp" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f6b8c6" stroke="#fff" stroke-width="2"/><g fill="#fff"><ellipse cx="20" cy="24" rx="7" ry="5.6"/><circle cx="12.5" cy="16.5" r="2.8"/><circle cx="17.5" cy="12.5" r="2.8"/><circle cx="23" cy="12.5" r="2.8"/><circle cx="28" cy="16.5" r="2.8"/></g></svg>`;
+function load(){ let d; try{ d=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ d={}; } return {owned:d.owned||{},wish:d.wish||{},notes:d.notes||{}}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const pic=(f,w)=>IMG+f+"?width="+w;
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmt=d=>{const [y,m]=d.split("-");return MONTHS[+m-1]+" "+y};
+const HEART=`<svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.1 3 4.5 6.6 4.5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.6 0 5.4 3.6 3.8 6.9C19 15.6 12 20 12 20z" fill="FILL" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
 function render(){
-  let html="", jh="", tot=0, own=0, sets=0, sec=0, shown=0;
-  for(const s of SERIES){
-    const t=THEMES[s.id], items=s.items;
-    const have=items.filter(i=>state.owned[i.id]).length;
+  let html="",toc="",tot=0,own=0,sets=0,sec=0,shown=0;
+  SERIES.forEach((s,si)=>{
+    const items=s.items, have=items.filter(i=>state.owned[i.id]).length;
     const reg=items.filter(i=>!i.secret), full=reg.every(i=>state.owned[i.id]);
-    tot+=items.length; own+=have; if(full) sets++;
-    sec+=items.filter(i=>i.secret&&state.owned[i.id]).length;
-    jh+=`<a href="#s-${s.id}" class="${full?"done":""}">${s.icon} ${esc(s.short)}<small>${have}/${items.length}</small></a>`;
-    const vis=items.filter(i=>(!query||(i.name+" "+s.name).toLowerCase().includes(query)) &&
+    tot+=items.length; own+=have; if(full) sets++; sec+=items.filter(i=>i.secret&&state.owned[i.id]).length;
+    toc+=`<a href="#s-${s.id}" class="${full?"done":""}"><b>${ROMAN[si]}.</b>${esc(s.short)} · ${have}/${items.length}</a>`;
+    const vis=items.filter(i=>(!query||(i.name+" "+s.name).toLowerCase().includes(query))&&
       (filter==="all"||(filter==="owned"&&state.owned[i.id])||(filter==="missing"&&!state.owned[i.id])||(filter==="wish"&&state.wish[i.id])));
-    if(!vis.length) continue; shown+=vis.length;
-    html+=`<section class="series" id="s-${s.id}" style="--bg:${t.bg};--accent:${t.accent};--title:${t.title};--meta:${t.meta};--deco:${t.deco}">
-      <div class="shead"><div>
-        <div class="kicker">${t.kicker}</div>
-        <h2>${esc(s.name)}${full?'<span class="full">✦ full set</span>':""}</h2>
-        <div class="meta">${fmt(s.date)} · ${reg.length} figures + 1 secret</div>
-      </div><div class="prog"><div class="bar"><i style="width:${have/items.length*100}%"></i></div>${have}/${items.length}</div></div>
+    if(!vis.length) return; shown+=vis.length;
+    html+=`<section class="shelf" id="s-${s.id}">
+      <div class="shead"><div class="numeral">${ROMAN[si]}</div>
+        <div><div class="k">Shelf ${ROMAN[si]} · ${fmt(s.date)}</div><h2>${s.title}${full?'<span class="full">Complete</span>':""}</h2></div>
+        <div class="r"><b>${have}</b> of ${items.length}<br>12 figures &amp; 1 secret</div></div>
       <div class="grid">${vis.map(card).join("")}</div></section>`;
-  }
-  $("#list").innerHTML = shown? html : `<div class="empty">☁️🐱<br>${filter==="wish"?"no wishes yet — tap a 🤍":filter==="owned"?"your shelf is waiting for its first Nyota":"no figures float by with that name"}</div>`;
-  $("#jump").innerHTML=jh;
-  const p=tot?own/tot:0;
-  $("#pct").textContent=Math.round(p*100)+"%"; $("#ringFg").style.strokeDashoffset=314.2*(1-p);
-  $("#sOwned").textContent=own; $("#sTotal").textContent=tot; $("#sSets").textContent=sets; $("#sSec").textContent=sec;
+  });
+  $("#list").innerHTML=shown?html:`<div class="empty">${filter==="wish"?"Nothing on the wishlist yet.":filter==="owned"?"The shelves are waiting.":"Nothing by that name on the shelves."}</div>`;
+  $("#toc").innerHTML=toc;
+  $("#lOwn").innerHTML=`${own} <i>/ ${tot}</i>`; $("#lMeter").style.width=(own/tot*100)+"%";
+  $("#lPct").textContent=Math.round(own/tot*100)+"%"; $("#lSets").textContent=sets; $("#lSec").textContent=sec;
 }
 function card(i){
   const o=state.owned[i.id]||0, w=state.wish[i.id], n=state.notes[i.id];
-  return `<div class="card ${o?"owned":""} ${i.secret?"secret":""}" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${!!o}" aria-label="${esc(i.name)}">
-    <div class="ph"><img src="${pic(i.img,400)}" alt="${esc(i.name)}" loading="lazy">
-      <span class="no">${i.secret?"✦":"#"+i.no}</span>${PAW}
-      ${i.secret?`<span class="sbadge">secret ${i.secret}</span>`:""}${o>1?`<span class="dupe">×${o}</span>`:""}</div>
-    <div class="nm">${esc(i.name)}</div>
-    <div class="note">${n?esc(n):"&nbsp;"}</div>
-    <button class="heart ${w?"on":""}" data-w="${i.id}" aria-label="wishlist">${w?"💗":"🤍"}</button>
+  const plate=i.secret?`Secret · ${i.secret}`:o?"In collection":"Wanted";
+  return `<div class="item ${o?"owned":""} ${i.secret?"secret":""}" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${!!o}" aria-label="${esc(i.name)}">
+    <div class="niche"><img src="${pic(i.img,420)}" alt="${esc(i.name)}" loading="lazy"><span class="plate">${plate}</span>${o>1?`<span class="dupe">×${o}</span>`:""}</div>
+    <div class="cap"><span class="no">${i.secret?"✦":String(i.no).padStart(2,"0")}</span><span class="nm">${esc(i.name)}</span>
+      <button class="wish ${w?"on":""}" data-w="${i.id}" aria-label="Wishlist">${HEART.replace("FILL",w?"currentColor":"none")}</button></div>
+    ${n?`<div class="note">${esc(n)}</div>`:""}
   </div>`;
 }
 function find(id){ for(const s of SERIES) for(const i of s.items) if(i.id===id) return [i,s]; }
 
 $("#list").addEventListener("click",e=>{
   const h=e.target.closest("[data-w]");
-  if(h){ const id=h.dataset.w; state.wish[id]?delete state.wish[id]:state.wish[id]=1; save(); render(); return; }
-  const c=e.target.closest(".card"); if(c) tap(c.dataset.id);
+  if(h){ e.stopPropagation(); const id=h.dataset.w; state.wish[id]?delete state.wish[id]:state.wish[id]=1; save(); render(); return; }
+  const c=e.target.closest(".item"); if(c) tap(c.dataset.id);
 });
-$("#list").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();tap(e.target.dataset.id)} });
+$("#list").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("item")){e.preventDefault();tap(e.target.dataset.id)} });
 
 function tap(id){
   const [i,s]=find(id);
   if(state.owned[id]) return detail(id);
   state.owned[id]=1; delete state.wish[id]; save(); render();
-  if(i.secret){ toast(`✦ ${i.name} — a secret! ✦`); fx(["✦","⭐","☁️","💫"]); }
-  else if(s.items.filter(x=>!x.secret).every(x=>state.owned[x.id])){ toast(`full set of ${s.short}! 🎉`); fx(["☁️","💗","⭐","🐾"]); }
-  else toast(`${i.name} came home ☁️`);
+  if(i.secret){ toast(`A secret — ${i.name}.`); fx(); }
+  else if(s.items.filter(x=>!x.secret).every(x=>state.owned[x.id])){ toast(`${s.short}: shelf complete.`); fx(); }
+  else toast(`${i.name}, shelved.`);
 }
 function detail(id){
   const [i,s]=find(id); let n=state.owned[id]||0;
   openSheet(`<img class="big" src="${pic(i.img,800)}" alt="${esc(i.name)}">
-    <h3>${esc(i.name)}${i.secret?" ✦":""}</h3><div class="from">${esc(s.name)}${i.secret?" · secret "+i.secret:" · #"+i.no}</div>
-    <div class="row"><button class="step" id="m">−</button><b id="c">${n}</b><button class="step" id="p">＋</button><span class="hint" id="hint"></span></div>
-    <label for="nt">Little note</label><input id="nt" maxlength="60" placeholder="pulled on a rainy day, trade bait…" value="${esc(state.notes[id]||"")}">
+    <div class="k">${esc(s.short)} · ${i.secret?"Secret "+i.secret:"No. "+String(i.no).padStart(2,"0")}</div>
+    <h3>${esc(i.name)}</h3>
+    <div class="row"><button class="step" id="m">−</button><b id="c">${n}</b><button class="step" id="p">+</button><span class="hint" id="hint"></span></div>
+    <label for="nt">Note</label><input id="nt" maxlength="60" placeholder="where she came from…" value="${esc(state.notes[id]||"")}">
     <div class="btns"><button class="btn" id="x">Close</button><button class="btn pri" id="ok">Save</button></div>`);
-  const u=()=>{$("#c").textContent=n;$("#hint").textContent=n===0?"takes her off your shelf":n>1?`${n-1} extra to trade`:"on your shelf ☁️"}; u();
+  const u=()=>{$("#c").textContent=n;$("#hint").textContent=n===0?"remove from the shelf":n>1?`${n-1} to trade`:"on the shelf"}; u();
   $("#m").onclick=()=>{n=Math.max(0,n-1);u()}; $("#p").onclick=()=>{n=Math.min(99,n+1);u()};
   $("#x").onclick=closeSheet;
   $("#ok").onclick=()=>{ n?state.owned[id]=n:delete state.owned[id]; const v=$("#nt").value.trim(); v?state.notes[id]=v:delete state.notes[id]; save(); closeSheet(); render(); };
 }
 
-document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));filter=b.dataset.f;render()});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(c=>c.classList.toggle("on",c===b));filter=b.dataset.f;render()});
 $("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
-
-$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`nyota-shelf-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("backup saved 💾")};
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`nyota-bar-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("Backup saved.")};
 $("#imp").onclick=()=>$("#file").click();
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state={owned:d.owned,wish:d.wish||{},notes:d.notes||{}};save();render();toast("shelf restored ☁️")}).catch(()=>toast("hmm, that file didn't work"));e.target.value=""};
-$("#rst").onclick=()=>{openSheet(`<h3>Start over?</h3><p class="from">This clears every figure, wish and note in this browser. Back up first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep my shelf</button><button class="btn pri" id="ok">Clear it</button></div>`);$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state={owned:{},wish:{},notes:{}};save();closeSheet();render();toast("a fresh sky ☁️")}};
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state={owned:d.owned,wish:d.wish||{},notes:d.notes||{}};save();render();toast("Collection restored.")}).catch(()=>toast("That file didn't work."));e.target.value=""};
+$("#rst").onclick=()=>{openSheet(`<div class="k" style="margin-top:0">Start over</div><h3>Clear every shelf?</h3><p class="serif" style="font-size:1.15rem;font-style:italic;color:var(--mute)">This removes every figure, wish and note saved in this browser. Back up first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep</button><button class="btn pri" id="ok">Clear</button></div>`);$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state={owned:{},wish:{},notes:{}};save();closeSheet();render();toast("Fresh shelves.")}};
 
 function openSheet(h){$("#sheet").innerHTML=h;$("#sbg").classList.add("show")}
 function closeSheet(){$("#sbg").classList.remove("show")}
 $("#sbg").onclick=e=>{if(e.target.id==="sbg")closeSheet()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1900)}
-function fx(set){for(let k=0;k<28;k++){const d=document.createElement("div");d.className="fx";d.textContent=set[k%set.length];d.style.left=Math.random()*100+"vw";d.style.fontSize=(14+Math.random()*18)+"px";d.style.animationDelay=Math.random()*.7+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2900)}}
-
-(function sky(){
-  const sky=$("#sky"), path="M30 52h70a22 22 0 0 0 2-44 28 28 0 0 0-52-2A24 24 0 0 0 30 52z";
-  for(let k=0;k<6;k++){const c=document.createElement("div");c.className="cl";const w=90+Math.random()*120;
-    c.innerHTML=`<svg width="${w}" viewBox="0 0 130 56"><path d="${path}" fill="#fff"/></svg>`;
-    c.style.top=(2+Math.random()*70)+"vh";c.style.animationDuration=(70+Math.random()*70)+"s";c.style.animationDelay=(-Math.random()*140)+"s";sky.appendChild(c)}
-  for(let k=0;k<14;k++){const t=document.createElement("div");t.className="tw";t.textContent="✦";t.style.left=Math.random()*100+"vw";t.style.top=Math.random()*40+"vh";t.style.animationDelay=Math.random()*3+"s";sky.appendChild(t)}
-})();
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2000)}
+function fx(){for(let k=0;k<24;k++){const d=document.createElement("div");d.className="fx";d.textContent="✦";d.style.left=Math.random()*100+"vw";d.style.fontSize=(10+Math.random()*16)+"px";d.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 render();
 </script>
 </body>
