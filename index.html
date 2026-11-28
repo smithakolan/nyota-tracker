@@ -224,6 +224,17 @@ const norm=d=>({owned:(d&&d.owned)||{},wish:(d&&d.wish)||{},notes:(d&&d.notes)||
 const parse=s=>{try{return JSON.parse(s||"null")}catch(e){return null}};
 let state=norm(parse(ls.get(CACHE))), filter="all", query="";
 let token=ls.get(TKEY)||"", isOwner=false, sha=null, saveTimer=null, dirty=false;
+let base=norm(parse(ls.get(CACHE+"-base"))); // the last copy we know GitHub had
+const clone=o=>JSON.parse(JSON.stringify(o));
+const SECTIONS=["owned","wish","notes","photos"];
+// three-way merge: keep every change made here since \`base\`, take everything else from GitHub
+function merge3(b,l,r){
+  b=norm(b);l=norm(l);r=norm(r);const out=norm({});
+  for(const s of SECTIONS){const ks=new Set([...Object.keys(b[s]),...Object.keys(l[s]),...Object.keys(r[s])]);
+    for(const k of ks){const v=JSON.stringify(l[s][k])!==JSON.stringify(b[s][k])?l[s][k]:r[s][k];if(v!==undefined&&v!==null)out[s][k]=v}}
+  return out;
+}
+function setBase(d){base=clone(norm(d));ls.set(CACHE+"-base",JSON.stringify(base))}
 const b64e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
 
@@ -237,12 +248,26 @@ async function pull(){
   const j=await r.json(); sha=j.sha; return JSON.parse(b64d(j.content));
 }
 async function put(){
-  const body={message:"Update collection",content:b64e(JSON.stringify(state,null,1)),branch:BRANCH}; if(sha) body.sha=sha;
-  const go=()=>fetch(API,{method:"PUT",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
-  let r=await go();
-  if(r.status===409||r.status===422){ const cur=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+token},cache:"no-store"}); if(cur.ok){sha=(await cur.json()).sha;body.sha=sha} r=await go(); }
-  if(!r.ok) throw new Error("save "+r.status);
-  sha=(await r.json()).content.sha;
+  const sent=clone(norm(state)); // what this save is based on
+  for(let attempt=0;attempt<3;attempt++){
+    // always start from what GitHub has right now, then lay this device's changes on top
+    const cur=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token},cache:"no-store"});
+    let remote=null; sha=null;
+    if(cur.ok){const j=await cur.json();sha=j.sha;remote=JSON.parse(b64d(j.content))} else if(cur.status!==404) throw new Error("load "+cur.status);
+    const merged=merge3(base,sent,remote);
+    const body={message:"Update collection",content:b64e(JSON.stringify(merged,null,1)),branch:BRANCH}; if(sha) body.sha=sha;
+    const r=await fetch(API,{method:"PUT",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(r.status===409||r.status===422) continue; // someone else saved in between: merge again
+    if(!r.ok) throw new Error("save "+r.status);
+    sha=(await r.json()).content.sha;
+    const changed=JSON.stringify(merged)!==JSON.stringify(norm(state));
+    // keep anything tapped while this save was in flight
+    state=JSON.stringify(norm(state))!==JSON.stringify(sent)?merge3(sent,state,merged):merged;
+    setBase(merged); ls.set(CACHE,JSON.stringify(state));
+    if(changed&&typeof rerender==="function") rerender();
+    return;
+  }
+  throw new Error("save conflict");
 }
 function setSync(s){const el=$("#sync");if(!el)return;el.dataset.s=s;el.textContent={view:"view only",pending:"saving…",saving:"saving…",saved:"saved",error:"not saved — retrying",offline:"offline"}[s]||""}
 async function flush(){
@@ -254,7 +279,15 @@ function save(){
   if(!isOwner) return;
   dirty=true; setSync("pending"); clearTimeout(saveTimer); saveTimer=setTimeout(flush,1200);
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+// when you come back to an open tab, catch up with changes made on other devices
+async function refresh(){
+  if(dirty) return flush();
+  try{const remote=await pull();const next=merge3(base,state,remote);setBase(remote);
+    if(JSON.stringify(next)!==JSON.stringify(norm(state))){state=next;ls.set(CACHE,JSON.stringify(state));if(typeof rerender==="function")rerender();if(cur)drawSpot()}
+    setSync(isOwner?"saved":"view")}catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else refresh()});
+window.addEventListener("focus",()=>refresh());
 async function verify(t){
   const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+t}});
   if(!r.ok) return false; const j=await r.json(); return !!(j.permissions&&j.permissions.push);
@@ -270,7 +303,7 @@ async function boot(){
   document.body.classList.toggle("owner",isOwner); footerMode();
   try{
     const remote=await pull();
-    state=norm(remote);
+    state=norm(remote); setBase(remote);
     const legacy=parse(ls.get(LEGACY));
     if(isOwner&&legacy&&Object.keys(legacy.owned||{}).length){ mergeIn(legacy); ls.del(LEGACY); save(); toast("Your earlier ticks were added to GitHub."); }
     else if(isOwner&&!remote){ save(); }
