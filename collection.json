@@ -1,8 +1,6 @@
 {
  "owned": {
-  "stars:bounty-star": 1,
   "seasons:bamboo-after-rain": 1,
-  "seasons:spring-wisteria": 1,
   "maruko:marathons-are-the-worst": 1,
   "growing:childhood": 1,
   "growing:poem": 1,
@@ -14,9 +12,9 @@
  "wish": {},
  "notes": {},
  "photos": {
-  "stars:bounty-star": 1795829556947,
   "growing:growing-up": 1795816604392,
   "growing:poem": 1795816831178,
-  "maruko:marathons-are-the-worst": 1795816994124
+  "maruko:marathons-are-the-worst": 1795816994124,
+  "seasons:bamboo-after-rain": 1795829972898
  }
 }
