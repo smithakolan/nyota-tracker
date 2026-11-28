@@ -56,15 +56,17 @@ body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:
 .stand{height:var(--sh);display:flex;align-items:flex-end;justify-content:center;position:relative;padding:0 10px}
 .stand::before{content:"";position:absolute;left:8%;right:8%;bottom:0;height:85%;background:radial-gradient(ellipse at 50% 100%,rgba(232,205,152,.22),transparent 70%);pointer-events:none}
 .stand img{max-width:100%;max-height:100%;object-fit:contain;position:relative;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.fig:hover .stand img{transform:translateY(-6px) scale(1.03)}
-.fig:focus-visible .stand img{outline:2px solid var(--brass2);outline-offset:4px}
+.stand .frame{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fig:hover .stand .frame{transform:translateY(-5px)}
+.fig:hover .stand .frame img{transform:scale(1.04)}
+.fig:focus-visible .stand .frame{outline:2px solid var(--brass2);outline-offset:4px}
 .plank{height:14px;background:linear-gradient(180deg,#a2724b,#7a4f33 45%,#5a3823);box-shadow:0 14px 18px -10px rgba(0,0,0,.6)}
 .fig .plaque{display:block;text-align:center;margin-top:26px;font:500 1.12rem/1.15 var(--serif);color:var(--paper);padding:0 6px}
 .fig .plaque small{display:block;font:italic .92rem var(--serif);color:var(--brass2);margin-top:2px}
 .fig .dupe{position:absolute;top:8px;right:14px;font:italic 600 .95rem var(--serif);background:var(--brass);color:#1a2e25;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
 .fig.secret .plaque small{color:#f0d79a}
 .frame{display:block;height:100%;aspect-ratio:3/4;max-width:100%;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(216,187,138,.7),0 16px 22px -12px rgba(0,0,0,.6)}
-.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:none!important;max-width:none!important;max-height:none!important}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:none;max-width:none!important;max-height:none!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .5s,opacity .5s}
 .cell .pod.hasphoto{padding:0;overflow:hidden}
 .cell .pod.hasphoto .frame{height:100%;width:100%;aspect-ratio:auto;box-shadow:none;border-radius:0}
 .hero.hasphoto::after{display:none}
@@ -101,8 +103,8 @@ body.cat #shelfView{display:none}
 .cell .pod{aspect-ratio:1/1.1;border-radius:999px 999px 10px 10px;background:linear-gradient(180deg,#efe7d7,#e6dcc8);display:flex;align-items:flex-end;justify-content:center;padding:14px 12px 10px;position:relative;transition:transform .3s}
 .cell:hover .pod{transform:translateY(-4px)}
 .cell .pod img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(60,40,20,.25));transition:filter .5s, opacity .5s}
-.cell:not(.owned) .pod img{filter:grayscale(1) contrast(.8) brightness(1.1);opacity:.38}
-.cell.owned .pod{background:radial-gradient(ellipse at 50% 85%,#f6e7c5,#e9dcc2 70%);box-shadow:inset 0 0 0 1px rgba(184,146,90,.6)}
+.cell:not(.owned) .pod img{filter:grayscale(1) contrast(.85) brightness(1.05);opacity:.42}
+.cell.owned .pod{background:radial-gradient(ellipse at 50% 85%,#f6e7c5,#e9dcc2 70%);box-shadow:0 0 0 1.5px rgba(184,146,90,.85),0 10px 20px -12px rgba(40,30,15,.35)}
 .cell .nm{display:block;font:500 1.1rem/1.15 var(--serif);margin-top:10px}
 .cell .sub{display:block;font:italic .9rem var(--serif);color:var(--mute)}
 .cell.owned .sub{color:var(--green3)}
@@ -204,7 +206,7 @@ footer button{border:0;background:none;color:var(--paper);font:inherit;text-deco
 <footer class="panel">
   <div class="sig">— Smitha</div>
   <div id="foot"></div>
-  <span style="opacity:.65">Personal fan collection · Nyota by Kaka for POP MART · photos via TOYSEZ, backgrounds removed</span>
+  <span style="opacity:.65">Personal fan collection · Nyota by Kaka for POP MART</span>
 </footer>
 
 <div class="spot" id="spot"></div>
@@ -314,9 +316,9 @@ async function boot(){
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cut=i=>"img/"+i.id.replace(":","__")+".webp";
+const cut=i=>"img/"+i.id.replace(":","__")+".webp?v=3d";
 const mine=i=>state.photos&&state.photos[i.id]?`https://raw.githubusercontent.com/${REPO}/${BRANCH}/photos/${i.id.replace(":","__")}.jpg?v=${state.photos[i.id]}`:null;
-const pic=(i,cls)=>{const m=mine(i);return m?`<span class="frame ${cls||""}"><img src="${m}" alt="${esc(i.name)}" loading="lazy"></span>`:`<img src="${cut(i)}" alt="${esc(i.name)}" loading="lazy">`};
+const pic=(i,cls)=>`<span class="frame ${cls||""}"><img src="${mine(i)||cut(i)}" alt="${esc(i.name)}" loading="lazy"></span>`;
 const pad=n=>String(n).padStart(2,"0");
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const fmt=d=>{const[y,m]=d.split("-");return MONTHS[+m-1]+" "+y};
@@ -356,7 +358,7 @@ function renderCat(){
       <span class="have">${have?`${have} of ${s.items.length} on your shelf`:"12 figures + a secret"}</span></div>
       <div class="grid">${vis.map(i=>{const o=state.owned[i.id];return `<div class="cell ${o?"owned":""}" data-id="${i.id}" data-ctx="cat" tabindex="0" role="button" aria-label="${esc(i.name)}">
         <button class="quick" data-q="${i.id}" aria-label="${o?"On your shelf":"Add to your shelf"}">${o?"✓":"+"}</button>
-        <div class="pod ${mine(i)?"hasphoto":""}">${pic(i)}</div>
+        <div class="pod hasphoto">${pic(i)}</div>
         <span class="nm">${esc(i.name)}${state.wish[i.id]?' <span style="color:var(--rose)">♥</span>':""}</span>
         <span class="sub">${i.secret?"secret "+i.secret:"No. "+pad(i.no)}${o?" · on the shelf":""}</span></div>`}).join("")}</div></section>`;
   });
@@ -410,7 +412,7 @@ function drawSpot(){
   const[i,s]=find(cur),o=state.owned[cur]||0,w=state.wish[cur],l=ring();
   $("#spot").innerHTML=`<div class="top"><span class="k">${esc(s.short)} · ${i.secret?"Secret "+i.secret:"No. "+pad(i.no)}</span><button class="x" id="sx" aria-label="Close">✕</button></div>
     <div class="stage">${l.length>1?`<button class="arrow" id="pv" aria-label="Previous">‹</button>`:"<span></span>"}
-      <div class="hero ${o?"":"off"} ${mine(i)?"hasphoto":""}">${pic(i,"big")}</div>
+      <div class="hero ${o?"":"off"} hasphoto">${pic(i,"big")}</div>
       ${l.length>1?`<button class="arrow" id="nx" aria-label="Next">›</button>`:"<span></span>"}</div>
     <div class="sinfo"><h3>${esc(i.name)}</h3>
       <div class="sub">${o?(o>1?`on the shelf · ${o-1} to trade`:"on the shelf"):"not on the shelf"}${!isOwner&&state.notes[cur]?" · "+esc(state.notes[cur]):""}</div>
