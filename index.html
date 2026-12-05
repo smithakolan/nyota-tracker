@@ -63,6 +63,11 @@ body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:
 .cat-cnote .ck{color:var(--brass);opacity:.95}
 .cat-cnote .cni{color:var(--ink)}
 .cat-cnote .cni::placeholder{color:rgba(124,114,99,.58)}
+.cnote-lock{width:100%;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;text-align:left}
+.cnote-lock .clbl{font:italic 1.02rem var(--serif);opacity:.72}
+.shelf-cnote.cnote-lock .clbl{color:var(--paper)}
+.cat-cnote.cnote-lock .clbl{color:var(--mute)}
+.cnote-lock:hover .clbl{opacity:1;text-decoration:underline;text-underline-offset:3px}
 body:not(.owner) .cnote{display:none}
 .bar{--sh:clamp(170px,36vw,240px);--ph:72px;--gap:30px;display:flex;flex-wrap:wrap;justify-content:center;row-gap:var(--gap);
   background:repeating-linear-gradient(180deg,transparent 0 var(--sh),#a2724b var(--sh) calc(var(--sh) + 3px),#74492f calc(var(--sh) + 3px) calc(var(--sh) + 14px),rgba(0,0,0,.28) calc(var(--sh) + 14px),transparent calc(var(--sh) + 30px) calc(var(--sh) + 14px + var(--ph) + var(--gap)))}
@@ -348,12 +353,55 @@ const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const $=s=>document.querySelector(s);
 /* ---------- storage: the collection lives in collection.json on GitHub ---------- */
 const REPO="smithakolan/nyota-tracker", BRANCH="main", API=`https://api.github.com/repos/${REPO}/contents/collection.json`;
-const LEGACY="nyota-tracker-v1", CACHE="nyota-bar-cache", TKEY="nyota-bar-token";
+const LEGACY="nyota-tracker-v1", CACHE="nyota-bar-cache", TKEY="nyota-bar-token", PKEY="nyota-bar-pass";
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const norm=d=>({owned:(d&&d.owned)||{},wish:(d&&d.wish)||{},notes:(d&&d.notes)||{},snotes:(d&&d.snotes)||{}});
 const parse=s=>{try{return JSON.parse(s||"null")}catch(e){return null}};
 let state=norm(parse(ls.get(CACHE))), filter="all", query="";
 let token=ls.get(TKEY)||"", isOwner=false, sha=null, saveTimer=null, dirty=false;
+let notePass=ls.get(PKEY)||"", notesUnlocked=false, plainSnotes={}, encTimers={}, noteSeq={};
+
+/* ---------- AES-256-GCM + PBKDF2-SHA256 encryption for private collection notes ---------- */
+const u8b64=u=>{let s="";for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+const b64u8=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function aesKey(pass,salt){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:210000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encNote(plain,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await aesKey(pass,salt);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(plain)));
+  const out=new Uint8Array(28+ct.length);out.set(salt,0);out.set(iv,16);out.set(ct,28);
+  return "enc1:"+u8b64(out);
+}
+async function decNote(blob,pass){
+  const raw=b64u8(String(blob).slice(5));if(raw.length<29)throw 0;
+  const key=await aesKey(pass,raw.slice(0,16));
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(16,28)},key,raw.slice(28));
+  return new TextDecoder().decode(pt);
+}
+const hasEncNotes=()=>Object.keys(state.snotes||{}).some(k=>String(state.snotes[k]||"").startsWith("enc1:"));
+async function syncDecryptNotes(){
+  if(!isOwner||!notePass){notesUnlocked=false;plainSnotes={};return false}
+  const entries=Object.entries(state.snotes||{});
+  const next={};
+  for(const[k,v]of entries){
+    const sv=String(v||"");if(!sv.startsWith("enc1:"))continue;
+    try{const pt=await decNote(sv,notePass);if(k!=="_v")next[k]=pt}
+    catch(e){notesUnlocked=false;plainSnotes={};return false}
+  }
+  let mig=false;
+  for(const[k,v]of entries){
+    if(k==="_v")continue;
+    const sv=String(v||"");
+    if(sv&&!sv.startsWith("enc1:")){next[k]=sv;state.snotes[k]=await encNote(sv,notePass);mig=true}
+  }
+  if(!state.snotes._v){state.snotes._v=await encNote("nyota-ok",notePass);mig=true}
+  plainSnotes=next;notesUnlocked=true;
+  if(mig)save();
+  return true;
+}
 let base=norm(parse(ls.get(CACHE+"-base"))); // the last copy we know GitHub had
 const clone=o=>JSON.parse(JSON.stringify(o));
 const SECTIONS=["owned","wish","notes","snotes"];
@@ -394,8 +442,7 @@ async function put(){
     // keep anything tapped while this save was in flight
     state=JSON.stringify(norm(state))!==JSON.stringify(sent)?merge3(sent,state,merged):merged;
     setBase(merged); ls.set(CACHE,JSON.stringify(state));
-    const ae=document.activeElement,typing=ae&&ae.matches&&ae.matches("[data-sn]");
-    if(changed&&typeof rerender==="function"&&!typing) rerender();
+    if(changed){await syncDecryptNotes();const ae=document.activeElement,typing=ae&&ae.matches&&ae.matches("[data-sn]");if(typeof rerender==="function"&&!typing)rerender()}
     return;
   }
   throw new Error("save conflict");
@@ -414,7 +461,7 @@ function save(){
 async function refresh(){
   if(dirty) return flush();
   try{const remote=await pull();const next=merge3(base,state,remote);setBase(remote);
-    if(JSON.stringify(next)!==JSON.stringify(norm(state))){state=next;ls.set(CACHE,JSON.stringify(state));if(typeof rerender==="function")rerender();if(cur)drawSpot()}
+    if(JSON.stringify(next)!==JSON.stringify(norm(state))){state=next;ls.set(CACHE,JSON.stringify(state));await syncDecryptNotes();if(typeof rerender==="function")rerender();if(cur)drawSpot()}
     setSync(isOwner?"saved":"view")}catch(e){}
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else refresh()});
@@ -442,7 +489,8 @@ async function boot(){
     ls.set(CACHE,JSON.stringify(state));
     setSync(isOwner?"saved":"view");
   }catch(e){ setSync("offline"); }
-  render(); windows();
+  if(isOwner&&notePass){const ok=await syncDecryptNotes();if(!ok){ls.del(PKEY);notePass=""}}
+  footerMode();render(); windows();
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -455,6 +503,11 @@ const HEART=f=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20s
 let view="shelf";
 function find(id){for(const s of SERIES)for(const i of s.items)if(i.id===id)return[i,s]}
 
+function cnoteHtml(s,cls){
+  if(!isOwner) return "";
+  if(!notesUnlocked) return `<button type="button" class="cnote ${cls} cnote-lock" data-unlock="${s.id}"><span class="ck">🔒 Private note</span><span class="clbl">${hasEncNotes()?"Encrypted · tap to unlock":"Tap to set AES encryption passphrase"}</span></button>`;
+  return `<label class="cnote ${cls}"><span class="ck">🔒 Private note</span><textarea rows="1" class="cni" data-sn="${s.id}" maxlength="300" placeholder="add an encrypted note for ${esc(s.short)}…">${esc(plainSnotes[s.id]||"")}</textarea></label>`;
+}
 function sizeNotes(){document.querySelectorAll(".cni").forEach(t=>{t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px"})}
 function render(){ renderShelf(); renderCat(); sizeNotes(); observe(); }
 
@@ -469,7 +522,7 @@ function renderShelf(){
   }
   for(const g of groups){
     h+=`<div class="group reveal"><div class="glabel"><span class="v">${ROMAN[g.s.vol-1]}</span><h3>${g.s.title}</h3><span class="k">${g.s.date.slice(0,4)}</span></div>
-      ${isOwner?`<label class="cnote shelf-cnote"><span class="ck">Private note</span><textarea rows="1" class="cni" data-sn="${g.s.id}" maxlength="300" placeholder="add a note for ${esc(g.s.short)}…">${esc(state.snotes[g.s.id]||"")}</textarea></label>`:""}
+      ${cnoteHtml(g.s,"shelf-cnote")}
       <div class="bar">${g.items.map(i=>{const o=state.owned[i.id];return `<div class="fig ${i.secret?"secret":""}" data-id="${i.id}" data-ctx="shelf" tabindex="0" role="button" aria-label="${esc(i.name)}">
         ${o>1?`<span class="dupe">×${o}</span>`:""}
         <div class="stand">${pic(i)}</div>
@@ -487,7 +540,7 @@ function renderCat(){
     h+=`<section class="series reveal"><div class="shead"><span class="v">${ROMAN[s.vol-1]}</span>
       <div><div class="k">${fmt(s.date)}</div><h3>${s.title}</h3></div>
       <span class="have">${have?`${have} of ${s.items.length} on your shelf`:"12 figures + a secret"}</span></div>
-      ${isOwner?`<label class="cnote cat-cnote"><span class="ck">Private note</span><textarea rows="1" class="cni" data-sn="${s.id}" maxlength="300" placeholder="add a note for ${esc(s.short)}…">${esc(state.snotes[s.id]||"")}</textarea></label>`:""}
+      ${cnoteHtml(s,"cat-cnote")}
       <div class="grid">${vis.map(i=>{const o=state.owned[i.id];return `<div class="cell ${o?"owned":""}${i.secret?" secret":""}" data-id="${i.id}" data-ctx="cat" tabindex="0" role="button" aria-label="${esc(i.name)}">
         <button class="quick" data-q="${i.id}" aria-label="${o?"On your shelf":"Add to your shelf"}">${o?"✓":"+"}</button>
         <div class="pod hasphoto">${pic(i)}</div>
@@ -507,14 +560,23 @@ function setView(v){view=v;document.body.classList.toggle("cat",v==="cat");docum
 document.querySelectorAll(".view").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 
 document.addEventListener("input",e=>{
-  const el=e.target;if(!isOwner||!el.matches||!el.matches("[data-sn]"))return;
+  const el=e.target;if(!isOwner||!notesUnlocked||!el.matches||!el.matches("[data-sn]"))return;
   el.style.height="auto";el.style.height=el.scrollHeight+"px";
   const sid=el.dataset.sn,v=el.value.trim();
-  if(v)state.snotes[sid]=v;else delete state.snotes[sid];
-  document.querySelectorAll(`[data-sn="${sid}"]`).forEach(x=>{if(x!==el)x.value=el.value});
-  save();
+  if(v)plainSnotes[sid]=v;else delete plainSnotes[sid];
+  document.querySelectorAll(`[data-sn="${sid}"]`).forEach(x=>{if(x!==el){x.value=el.value;x.style.height="auto";if(x.scrollHeight)x.style.height=x.scrollHeight+"px"}});
+  const seq=(noteSeq[sid]||0)+1;noteSeq[sid]=seq;
+  clearTimeout(encTimers[sid]);
+  encTimers[sid]=setTimeout(async()=>{
+    if(!notesUnlocked||!notePass)return;
+    const ct=v?await encNote(v,notePass):null;
+    if(noteSeq[sid]!==seq)return;
+    if(ct)state.snotes[sid]=ct;else delete state.snotes[sid];
+    save();
+  },220);
 });
 document.addEventListener("click",e=>{
+  const ul=e.target.closest("[data-unlock]");if(ul){e.stopPropagation();notePassSheet(ul.dataset.unlock);return}
   const g=e.target.closest("[data-go]");if(g){setView(g.dataset.go);return}
   const q=e.target.closest("[data-q]");if(q){e.stopPropagation();quick(q.dataset.q);return}
   const it=e.target.closest(".fig,.cell");if(it)openSpot(it.dataset.id,it.dataset.ctx);
@@ -582,18 +644,19 @@ $("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
 
 function footerMode(){
   $("#foot").innerHTML=isOwner
-    ?`Add figures from the Catalogue · tap any figure for a closer look<br>Saved to GitHub · <button id="exp">Download a copy</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button>·<button id="out">Disconnect this device</button><br>`
+    ?`Add figures from the Catalogue · tap any figure for a closer look<br>Saved to GitHub · <button id="exp">Download a copy</button>·<button id="imp">Restore</button>·<button id="rst">Start over</button>·<button id="nlock">${notesUnlocked?"Lock notes":"Unlock notes"}</button>·<button id="out">Disconnect this device</button><br>`
     :`Tap any figure for a closer look<br><button id="conn">Smitha? Connect GitHub to edit</button><br>`;
   bindFoot();
 }
 function bindFoot(){
 if($("#conn")) $("#conn").onclick=connectSheet;
-if($("#out")) $("#out").onclick=()=>{ls.del(TKEY);token="";isOwner=false;document.body.classList.remove("owner");footerMode();setSync("view");render();toast("This device is now view-only.")};
+if($("#nlock")) $("#nlock").onclick=()=>{if(notesUnlocked){ls.del(PKEY);notePass="";notesUnlocked=false;plainSnotes={};footerMode();rerender();toast("Private notes locked on this browser.")}else notePassSheet()};
+if($("#out")) $("#out").onclick=()=>{ls.del(TKEY);ls.del(PKEY);token="";notePass="";notesUnlocked=false;plainSnotes={};isOwner=false;document.body.classList.remove("owner");footerMode();setSync("view");render();toast("This device is now view-only.")};
 if(!$("#exp")) return;
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`nyota-bar-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("Backup saved.")};
 $("#imp").onclick=()=>$("#file").click();
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state=norm(d);save();render();windows();toast("Collection restored.")}).catch(()=>toast("That file didn't work."));e.target.value=""};
-$("#rst").onclick=()=>{$("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Start over</div><h3>Clear every shelf?</h3><p>This removes every figure, wish and note from your collection on GitHub, on every device. Download a copy first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep</button><button class="btn pri" id="ok">Clear</button></div>`;$("#sbg").classList.add("show");$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state=norm({});save();closeSheet();render();windows();toast("Fresh shelves.")}};
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(async t=>{const d=JSON.parse(t);if(!d.owned)throw 0;state=norm(d);await syncDecryptNotes();save();footerMode();render();windows();toast("Collection restored.")}).catch(()=>toast("That file didn't work."));e.target.value=""};
+$("#rst").onclick=()=>{$("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Start over</div><h3>Clear every shelf?</h3><p>This removes every figure, wish and note from your collection on GitHub, on every device. Download a copy first if you might want them.</p><div class="btns"><button class="btn" id="x">Keep</button><button class="btn pri" id="ok">Clear</button></div>`;$("#sbg").classList.add("show");$("#x").onclick=closeSheet;$("#ok").onclick=()=>{state=norm({});plainSnotes={};save();closeSheet();render();windows();toast("Fresh shelves.")}};
 }
 
 function closeSheet(){$("#sbg").classList.remove("show")}
@@ -892,6 +955,32 @@ function celebrate(i,s,rect){
   }
 }
 function windows(){}
+function notePassSheet(focusSid){
+  const existing=hasEncNotes();
+  $("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">AES-256-GCM Encryption</div><h3>${existing?"Unlock private notes":"Encrypt private notes"}</h3>
+    <p style="font-size:1rem">${existing
+      ?"Enter your notes passphrase to decrypt your collection notes on this browser."
+      :"Choose a passphrase to AES-256 encrypt your collection notes before they save to GitHub. Only ciphertext is stored in collection.json."}</p>
+    <input id="np1" type="password" autocomplete="off" placeholder="${existing?"Passphrase…":"Choose a passphrase…"}" style="width:100%;border:0;border-bottom:1px solid var(--ink);background:none;font:1rem var(--sans);padding:8px 2px;outline:0">
+    ${existing?"":`<input id="np2" type="password" autocomplete="off" placeholder="Confirm passphrase…" style="width:100%;margin-top:12px;border:0;border-bottom:1px solid var(--ink);background:none;font:1rem var(--sans);padding:8px 2px;outline:0">`}
+    <p style="font-size:.92rem">Stays in this browser only — enter the same passphrase on your phone or laptop to read your notes there.</p>
+    <div class="btns"><button class="btn" id="x">Cancel</button><button class="btn pri" id="ok">${existing?"Unlock":"Enable AES"}</button></div>`;
+  $("#sbg").classList.add("show");$("#x").onclick=closeSheet;
+  setTimeout(()=>$("#np1")&&$("#np1").focus(),40);
+  const submit=async()=>{
+    const p1=$("#np1").value;if(!p1){toast("Enter a passphrase first.");return}
+    if(!existing){const p2=$("#np2").value;if(p1!==p2){toast("Those passphrases didn't match.");return}}
+    $("#ok").textContent="Decrypting…";
+    notePass=p1;
+    const ok=await syncDecryptNotes();
+    if(!ok){notePass="";$("#ok").textContent="Unlock";toast("That passphrase didn't match your encrypted notes.");return}
+    ls.set(PKEY,p1);closeSheet();footerMode();rerender();
+    toast(existing?"Private notes unlocked.":"AES-256 encryption enabled.");
+    if(focusSid){const target=document.querySelector(`#${view==="cat"?"cat":"shelf"} [data-sn="${focusSid}"]`);if(target)target.focus()}
+  };
+  $("#ok").onclick=submit;
+  $("#sheet").querySelectorAll("input").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit()}}));
+}
 function connectSheet(){
   $("#sheet").innerHTML=`<div class="k" style="color:var(--mute)">Owner sign-in</div><h3>Connect GitHub</h3>
     <ol style="padding-left:18px;line-height:1.55;font-size:.9rem;margin:10px 0">
