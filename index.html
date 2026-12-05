@@ -50,6 +50,20 @@ body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:
 .glabel h3{font:500 1.5rem var(--serif);margin:0}
 .glabel h3 em{color:var(--brass2)}
 .glabel .k{color:#9fb3a7;margin-left:auto}
+.cnote{display:flex;align-items:baseline;gap:10px;padding:4px 0;transition:border-color .2s}
+.cnote .ck{flex:0 0 auto;font:500 .58rem var(--sans);letter-spacing:.22em;text-transform:uppercase;user-select:none}
+.cnote .cni{flex:1;min-width:0;border:0;outline:0;background:none;font:italic 1.08rem/1.35 var(--serif);padding:2px 0;margin:0;resize:none;overflow:hidden;display:block}
+.shelf-cnote{margin:-6px 0 20px;border-bottom:1px dashed rgba(216,187,138,.3)}
+.shelf-cnote:focus-within{border-bottom-color:var(--brass2)}
+.shelf-cnote .ck{color:var(--brass2);opacity:.82}
+.shelf-cnote .cni{color:var(--paper)}
+.shelf-cnote .cni::placeholder{color:rgba(207,220,207,.45)}
+.cat-cnote{margin:-14px 0 24px;border-bottom:1px dashed rgba(184,146,90,.45)}
+.cat-cnote:focus-within{border-bottom-color:var(--green)}
+.cat-cnote .ck{color:var(--brass);opacity:.95}
+.cat-cnote .cni{color:var(--ink)}
+.cat-cnote .cni::placeholder{color:rgba(124,114,99,.58)}
+body:not(.owner) .cnote{display:none}
 .bar{--sh:clamp(170px,36vw,240px);--ph:72px;--gap:30px;display:flex;flex-wrap:wrap;justify-content:center;row-gap:var(--gap);
   background:repeating-linear-gradient(180deg,transparent 0 var(--sh),#a2724b var(--sh) calc(var(--sh) + 3px),#74492f calc(var(--sh) + 3px) calc(var(--sh) + 14px),rgba(0,0,0,.28) calc(var(--sh) + 14px),transparent calc(var(--sh) + 30px) calc(var(--sh) + 14px + var(--ph) + var(--gap)))}
 .fig{flex:0 0 auto;width:clamp(150px,29vw,210px);height:calc(var(--sh) + 14px + var(--ph));cursor:pointer;outline:none;user-select:none;position:relative}
@@ -336,13 +350,13 @@ const $=s=>document.querySelector(s);
 const REPO="smithakolan/nyota-tracker", BRANCH="main", API=`https://api.github.com/repos/${REPO}/contents/collection.json`;
 const LEGACY="nyota-tracker-v1", CACHE="nyota-bar-cache", TKEY="nyota-bar-token";
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-const norm=d=>({owned:(d&&d.owned)||{},wish:(d&&d.wish)||{},notes:(d&&d.notes)||{}});
+const norm=d=>({owned:(d&&d.owned)||{},wish:(d&&d.wish)||{},notes:(d&&d.notes)||{},snotes:(d&&d.snotes)||{}});
 const parse=s=>{try{return JSON.parse(s||"null")}catch(e){return null}};
 let state=norm(parse(ls.get(CACHE))), filter="all", query="";
 let token=ls.get(TKEY)||"", isOwner=false, sha=null, saveTimer=null, dirty=false;
 let base=norm(parse(ls.get(CACHE+"-base"))); // the last copy we know GitHub had
 const clone=o=>JSON.parse(JSON.stringify(o));
-const SECTIONS=["owned","wish","notes"];
+const SECTIONS=["owned","wish","notes","snotes"];
 // three-way merge: keep every change made here since \`base\`, take everything else from GitHub
 function merge3(b,l,r){
   b=norm(b);l=norm(l);r=norm(r);const out=norm({});
@@ -380,7 +394,8 @@ async function put(){
     // keep anything tapped while this save was in flight
     state=JSON.stringify(norm(state))!==JSON.stringify(sent)?merge3(sent,state,merged):merged;
     setBase(merged); ls.set(CACHE,JSON.stringify(state));
-    if(changed&&typeof rerender==="function") rerender();
+    const ae=document.activeElement,typing=ae&&ae.matches&&ae.matches("[data-sn]");
+    if(changed&&typeof rerender==="function"&&!typing) rerender();
     return;
   }
   throw new Error("save conflict");
@@ -412,6 +427,7 @@ function mergeIn(d){ // combine shelves: keep the higher count, keep every wish 
   d=norm(d); for(const k in d.owned) state.owned[k]=Math.max(state.owned[k]||0,d.owned[k]);
   for(const k in d.wish) if(!state.owned[k]) state.wish[k]=1;
   for(const k in d.notes) if(!state.notes[k]) state.notes[k]=d.notes[k];
+  for(const k in d.snotes) if(!state.snotes[k]) state.snotes[k]=d.snotes[k];
 }
 async function boot(){
   if(token){ try{isOwner=await verify(token)}catch(e){isOwner=false}
@@ -439,7 +455,8 @@ const HEART=f=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20s
 let view="shelf";
 function find(id){for(const s of SERIES)for(const i of s.items)if(i.id===id)return[i,s]}
 
-function render(){ renderShelf(); renderCat(); observe(); }
+function sizeNotes(){document.querySelectorAll(".cni").forEach(t=>{t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px"})}
+function render(){ renderShelf(); renderCat(); sizeNotes(); observe(); }
 
 function renderShelf(){
   const groups=SERIES.map(s=>({s,items:s.items.filter(i=>state.owned[i.id])})).filter(g=>g.items.length);
@@ -452,6 +469,7 @@ function renderShelf(){
   }
   for(const g of groups){
     h+=`<div class="group reveal"><div class="glabel"><span class="v">${ROMAN[g.s.vol-1]}</span><h3>${g.s.title}</h3><span class="k">${g.s.date.slice(0,4)}</span></div>
+      ${isOwner?`<label class="cnote shelf-cnote"><span class="ck">Private note</span><textarea rows="1" class="cni" data-sn="${g.s.id}" maxlength="300" placeholder="add a note for ${esc(g.s.short)}…">${esc(state.snotes[g.s.id]||"")}</textarea></label>`:""}
       <div class="bar">${g.items.map(i=>{const o=state.owned[i.id];return `<div class="fig ${i.secret?"secret":""}" data-id="${i.id}" data-ctx="shelf" tabindex="0" role="button" aria-label="${esc(i.name)}">
         ${o>1?`<span class="dupe">×${o}</span>`:""}
         <div class="stand">${pic(i)}</div>
@@ -469,6 +487,7 @@ function renderCat(){
     h+=`<section class="series reveal"><div class="shead"><span class="v">${ROMAN[s.vol-1]}</span>
       <div><div class="k">${fmt(s.date)}</div><h3>${s.title}</h3></div>
       <span class="have">${have?`${have} of ${s.items.length} on your shelf`:"12 figures + a secret"}</span></div>
+      ${isOwner?`<label class="cnote cat-cnote"><span class="ck">Private note</span><textarea rows="1" class="cni" data-sn="${s.id}" maxlength="300" placeholder="add a note for ${esc(s.short)}…">${esc(state.snotes[s.id]||"")}</textarea></label>`:""}
       <div class="grid">${vis.map(i=>{const o=state.owned[i.id];return `<div class="cell ${o?"owned":""}${i.secret?" secret":""}" data-id="${i.id}" data-ctx="cat" tabindex="0" role="button" aria-label="${esc(i.name)}">
         <button class="quick" data-q="${i.id}" aria-label="${o?"On your shelf":"Add to your shelf"}">${o?"✓":"+"}</button>
         <div class="pod hasphoto">${pic(i)}</div>
@@ -484,15 +503,26 @@ function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEac
 function rerender(){const y=scrollY;render();document.querySelectorAll(".reveal").forEach(r=>r.classList.add("in"));scrollTo(0,y)}
 
 function setView(v){view=v;document.body.classList.toggle("cat",v==="cat");document.querySelectorAll(".view").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  const nav=$(".nav");if(scrollY>nav.offsetTop)scrollTo({top:nav.offsetTop,behavior:"instant"});observe()}
+  const nav=$(".nav");if(scrollY>nav.offsetTop)scrollTo({top:nav.offsetTop,behavior:"instant"});sizeNotes();observe()}
 document.querySelectorAll(".view").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 
+document.addEventListener("input",e=>{
+  const el=e.target;if(!isOwner||!el.matches||!el.matches("[data-sn]"))return;
+  el.style.height="auto";el.style.height=el.scrollHeight+"px";
+  const sid=el.dataset.sn,v=el.value.trim();
+  if(v)state.snotes[sid]=v;else delete state.snotes[sid];
+  document.querySelectorAll(`[data-sn="${sid}"]`).forEach(x=>{if(x!==el)x.value=el.value});
+  save();
+});
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){setView(g.dataset.go);return}
   const q=e.target.closest("[data-q]");if(q){e.stopPropagation();quick(q.dataset.q);return}
   const it=e.target.closest(".fig,.cell");if(it)openSpot(it.dataset.id,it.dataset.ctx);
 });
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".fig,.cell")){e.preventDefault();openSpot(e.target.dataset.id,e.target.dataset.ctx)}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey&&e.target.matches&&e.target.matches("[data-sn]")){e.preventDefault();e.target.blur();return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".fig,.cell")){e.preventDefault();openSpot(e.target.dataset.id,e.target.dataset.ctx)}
+});
 
 function quick(id){
   const[i,s]=find(id);if(!isOwner||state.owned[id]){openSpot(id,"cat");return}
